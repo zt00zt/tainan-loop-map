@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>府城迴圈小地圖</title>
+<meta name="description" content="2026 臺南藝術雙年展：32 個展點、每日活動、推薦、美食與打卡本。">
+<meta property="og:title" content="府城迴圈小地圖">
+<meta property="og:description" content="2026 臺南藝術雙年展：32 個展點、每日活動、推薦、美食與打卡本。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E8231F'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23FFE600' stroke-width='8'/%3E%3C/svg%3E">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one committed look (Y2K collage on a Scrabble-grid sheet). Win98 windows hold the map, the day list and the side tools; neon tiles mark state. */
+:root{
+  color-scheme:light;
+  --sheet:#F3F1EA; --grid:#E4E3DA; --ink:#111111; --paper:#FFFFFF;
+  --w98:#C3C3C3; --w98hi:#FFFFFF; --w98lo:#7B7B7B; --title1:#000080; --title2:#1C84D2;
+  --lime:#39E046; --pink:#FF2E9A; --yellow:#FFE600; --blue:#1E5BFF; --red:#E8231F; --cyan:#22C7F0; --violet:#8A4DFF; --tile:#F6C79A; --mute:#55555F;
+  --hard:4px 4px 0 var(--ink);
+  --display:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pixel:"IBM Plex Mono","Noto Sans TC",monospace;
+  --digit:"Space Grotesk","Noto Sans TC",sans-serif;
+  --poster:"Anton","Noto Sans TC",Impact,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--sheet)}
+body{background-color:var(--sheet);background-image:radial-gradient(rgba(17,17,17,.10) 1px,transparent 1.4px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:6px 6px,34px 34px,34px 34px;color:var(--ink);font-family:var(--display);font-size:15px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.12;mix-blend-mode:multiply}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 60px;display:flex;flex-direction:column;gap:22px;position:relative}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#confetti i{position:absolute;width:34px;height:34px;opacity:.75}
+.wrap>*{position:relative;z-index:1}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+
+/* ---------- poster header ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end}
+@media (max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tile{width:46px;height:46px;background:var(--tile);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:26px;position:relative;box-shadow:2px 2px 0 var(--ink)}
+.tile sub{position:absolute;right:3px;bottom:0;font-family:var(--digit);font-size:10px;font-weight:700;letter-spacing:-.01em;font-weight:400;line-height:1}
+.tile.p{background:var(--pink);color:#fff}.tile.g{background:var(--lime)}.tile.y{background:var(--yellow)}.tile.b{background:var(--blue);color:#fff}
+.big{font-family:var(--display);font-weight:900;font-size:clamp(46px,11vw,118px);line-height:.92;color:var(--red);letter-spacing:-.02em}
+.big .gr{color:var(--lime);-webkit-text-stroke:2px var(--ink)}
+.poj{font-family:var(--poster);font-size:clamp(22px,4vw,38px);color:var(--lime);-webkit-text-stroke:1px var(--ink);letter-spacing:.02em;line-height:1;display:block;transform:rotate(-3deg);margin:6px 0 4px 6px}
+.sub{font-family:var(--pixel);font-size:13px;letter-spacing:.04em;background:var(--ink);color:var(--yellow);display:inline-block;padding:2px 10px;margin-top:8px}
+.stool{width:170px;max-width:42vw;justify-self:end;transform:rotate(6deg);filter:drop-shadow(5px 6px 0 rgba(0,0,0,.18))}
+@media (max-width:720px){.stool{position:absolute;right:0;top:0;width:110px;opacity:.95}}
+.manual{font-family:var(--pixel);font-size:13px;background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:8px 12px;max-width:560px}
+.manual b{background:var(--yellow);padding:0 3px}
+.manual b.pk{background:var(--pink);color:#fff}
+
+/* ---------- stickers ---------- */
+.today{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.stk{border:2.5px solid var(--ink);padding:8px 14px;display:flex;flex-direction:column;box-shadow:var(--hard);min-width:0}
+.stk .n{font-family:var(--digit);font-size:28px;font-weight:700;letter-spacing:-.01em;line-height:.95}
+.stk .l{font-family:var(--pixel);font-size:12px}
+.stk.a{background:var(--yellow);transform:rotate(-2deg)}
+.stk.b{background:var(--lime);transform:rotate(1.5deg)}
+.stk.c{background:var(--pink);color:#fff;transform:rotate(-1deg)}
+.stk.d{background:var(--paper);flex:1 1 280px;transform:rotate(.6deg)}
+.stk.d .n{font-family:var(--display);font-weight:900;font-size:19px;line-height:1.3}
+.stk.e{background:var(--cyan);border-radius:50%;width:104px;height:104px;align-items:center;justify-content:center;text-align:center;padding:0;transform:rotate(8deg)}
+
+/* ---------- Win98 window ---------- */
+.win{background:var(--w98);border:2px solid;border-color:var(--w98hi) var(--ink) var(--ink) var(--w98hi);box-shadow:inset -1px -1px 0 var(--w98lo),inset 1px 1px 0 #DFDFDF,6px 6px 0 rgba(17,17,17,.85);padding:3px;min-width:0;display:flex;flex-direction:column}
+.bar{background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.03em;padding:3px 4px 3px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctrls{display:flex;gap:2px;flex:0 0 auto}
+.ctrls i{width:18px;height:16px;font-family:var(--pixel)!important;font-weight:500!important;background:var(--w98);border:1.5px solid;border-color:var(--w98hi) var(--ink) var(--ink) var(--w98hi);font-style:normal;color:var(--ink);font-size:11px;line-height:12px;text-align:center;font-family:var(--digit);font-weight:700}
+.menu{font-family:var(--pixel);font-size:13px;display:flex;gap:14px;padding:2px 8px;flex-wrap:wrap}
+.menu u{text-decoration:underline}
+.inner{background:var(--paper);border:2px solid;border-color:var(--w98lo) var(--w98hi) var(--w98hi) var(--w98lo);padding:12px;min-width:0;flex:1}
+.status{font-family:var(--pixel);font-size:11.5px;letter-spacing:.02em;display:flex;gap:4px;padding-top:3px}
+.status span{border:1px solid;border-color:var(--w98lo) var(--w98hi) var(--w98hi) var(--w98lo);padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.status span:first-child{flex:1}
+
+/* ---------- day strip ---------- */
+.strip{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--sheet);padding-block:8px;display:flex;gap:10px;align-items:center;border-bottom:2px dashed var(--ink)}
+.days{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 2px 6px;flex:1;min-width:0}
+.day{flex:0 0 auto;width:58px;height:60px;background:var(--tile);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;font-variant-numeric:tabular-nums}
+.day .w{font-size:12px;font-weight:700;line-height:1}
+.day .d{font-family:var(--digit);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.day sub{position:absolute;right:3px;bottom:1px;font-family:var(--digit);font-size:10px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.day.has{background:var(--yellow)}
+.day.hasPk{background:var(--pink);color:#fff}
+.day.isToday::before{content:"今";position:absolute;left:-6px;top:-8px;background:var(--lime);border:1.5px solid var(--ink);font-size:11px;font-weight:900;padding:0 3px;color:var(--ink)}
+.day[aria-pressed="true"]{background:var(--ink);color:var(--yellow);transform:translateY(-3px);box-shadow:2px 5px 0 var(--pink)}
+.pick{flex:0 0 auto;display:flex;flex-direction:column;font-family:var(--pixel);font-size:11px}
+.pick input{font:inherit;font-family:var(--digit);font-size:13px;font-weight:700;letter-spacing:-.01em;padding:3px 6px;border:2px solid;border-color:var(--w98lo) var(--w98hi) var(--w98hi) var(--w98lo);background:var(--paper);color:var(--ink)}
+
+/* ---------- main ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;align-items:start}
+@media (max-width:880px){.main{grid-template-columns:minmax(0,1fr)}}
+.mapwin .inner{padding:6px;background:var(--sheet)}
+#map{display:block;width:100%;height:auto;max-width:100%}
+.legend{display:flex;gap:12px;font-family:var(--pixel);font-size:12px;flex-wrap:wrap;padding:6px 4px 0}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;display:inline-block;border:1.5px solid var(--ink);background:var(--paper)}
+.legend i.p{background:var(--pink)}.legend i.y{background:var(--yellow)}
+.pinG{cursor:pointer}
+.pinG .halo{opacity:0}
+.pinG.on .halo{opacity:.85;animation:blink 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.pinG.on .halo2{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+.pinG .dot{fill:var(--paper);stroke:var(--ink);stroke-width:3}
+.pinG.on .dot{fill:var(--yellow)}
+.pinG.on.pk .dot{fill:var(--pink)}
+.pinG.sel .dot{stroke:var(--blue);stroke-width:6}
+.pinG .lbl{font-family:var(--display);font-weight:700;font-size:17px;pointer-events:none;opacity:0}
+.pinG .lblbg{opacity:0;pointer-events:none}
+.pinG.on .lbl,.pinG.sel .lbl,.pinG:hover .lbl,.pinG:focus .lbl,.pinG.on .lblbg,.pinG.sel .lblbg,.pinG:hover .lblbg,.pinG:focus .lblbg{opacity:1}
+.pinG .cnt{font-family:var(--digit);font-size:18px;font-weight:700;letter-spacing:-.01em;pointer-events:none}
+@keyframes blink{0%{transform:scale(.8)}100%{transform:scale(1.3)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pinG.on .halo,.pinG.on .halo2{animation:none}}
+
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fbtn{background:var(--w98);border:2px solid;border-color:var(--w98hi) var(--ink) var(--ink) var(--w98hi);padding:2px 10px;font-family:var(--pixel);font-size:13px}
+.fbtn[aria-pressed="true"]{border-color:var(--ink) var(--w98hi) var(--w98hi) var(--ink);background:var(--yellow)}
+.venuebar{background:var(--lime);border:2px solid var(--ink);padding:8px 12px;font-size:13.5px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.venuebar b{font-weight:900;font-size:16px}
+.list{display:flex;flex-direction:column;gap:12px;max-height:min(1150px,88vh);overflow-y:auto;padding:2px 8px 6px 2px;scrollbar-width:thin}
+.ev{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:10px 12px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.ev.bigk{box-shadow:4px 4px 0 var(--pink)}
+.ktile{width:48px;height:48px;border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:24px;position:relative;box-shadow:2px 2px 0 var(--ink)}
+.ktile sub{position:absolute;right:2px;bottom:0;font-family:var(--digit);font-size:10px;font-weight:700;letter-spacing:-.01em;font-weight:400;line-height:1}
+.ev .bd{min-width:0}
+.ev .tm{font-family:var(--digit);font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ev .tm small{font-family:var(--pixel);font-size:12px;color:var(--mute)}
+.ev h3{font-weight:900;font-size:16px;line-height:1.35;overflow-wrap:anywhere;margin-top:2px}
+.ev .meta{font-size:12.5px;margin-top:3px}
+.ev .place{cursor:pointer;text-decoration:underline wavy var(--pink);text-underline-offset:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-family:var(--pixel);font-size:12px;border:1.5px solid var(--ink);padding:0 6px;background:var(--sheet);white-space:nowrap}
+.tag.reg{background:var(--red);color:#fff}
+.tag.free{background:var(--lime)}
+.go{display:inline-block;margin-top:8px;font-family:var(--pixel);font-size:13px;text-decoration:none;background:var(--w98);color:var(--ink);border:2px solid;border-color:var(--w98hi) var(--ink) var(--ink) var(--w98hi);padding:2px 12px}
+.go:active{border-color:var(--ink) var(--w98hi) var(--w98hi) var(--ink)}
+.act{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.star,.stamp{width:38px;height:34px;font-size:17px;line-height:1;background:var(--w98);border:2px solid;border-color:var(--w98hi) var(--ink) var(--ink) var(--w98hi)}
+.star[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink) var(--w98hi) var(--w98hi) var(--ink)}
+.stamp[aria-pressed="true"]{background:var(--lime);border-color:var(--ink) var(--w98hi) var(--w98hi) var(--ink)}
+.empty{border:2px dashed var(--ink);padding:16px;text-align:center;font-family:var(--pixel);font-size:14px;background:var(--sheet)}
+.empty b{background:var(--yellow);font-family:var(--display)}
+.err{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.exh{margin-top:12px;font-size:13.5px}
+.exh summary{cursor:pointer;font-family:var(--pixel)}
+.exh ul{margin:6px 0 0;padding-left:18px}
+.exh li{margin:3px 0}
+
+/* ---------- lower ---------- */
+.lower{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+@media (max-width:980px){.lower{grid-template-columns:minmax(0,1fr)}}
+.lower p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.mini{display:flex;flex-direction:column;gap:6px}
+.mini .row{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;font-size:13.5px;align-items:baseline;border-bottom:1px dotted var(--w98lo);padding-bottom:4px}
+.mini .dt{font-family:var(--digit);font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1}
+.mini .t{overflow-wrap:anywhere}
+.soon{background:var(--red);color:#fff;font-family:var(--pixel);font-size:11px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.tix{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--ink);padding:6px 10px;background:var(--sheet);position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);transform:translateY(-50%)}
+.ticket::before{left:-8px}.ticket::after{right:-8px}
+.ticket b{font-family:var(--digit);font-size:18px;font-weight:700;letter-spacing:-.01em;font-weight:400}
+.ticket.rec{background:var(--yellow)}
+.rec em{font-style:normal;font-family:var(--pixel);font-size:11px;background:var(--pink);color:#fff;padding:0 4px;margin-left:6px}
+.stamps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.stampbadge{width:38px;height:38px;border-radius:50%;border:2.5px dashed var(--red);color:var(--red);display:grid;place-items:center;font-weight:900;transform:rotate(-12deg)}
+.foot{font-family:var(--pixel);font-size:12px;text-align:center}
+.ctl{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px dashed var(--ink)}
+.ctl .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctl .lab{font-family:var(--pixel);font-size:12px;background:var(--ink);color:var(--lime);align-self:flex-start;padding:0 6px}
+.fbtn.sm{font-size:12px;padding:1px 8px}
+.fbtn.mo{background:var(--tile);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-family:var(--digit);font-size:13px;font-weight:700;letter-spacing:-.01em;padding:0 8px}
+.sel,.chk{font-family:var(--pixel);font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.sel select{font:inherit;font-family:var(--display);font-size:13px;max-width:190px;border:2px solid;border-color:var(--w98lo) var(--w98hi) var(--w98hi) var(--w98lo);background:var(--paper);color:var(--ink);padding:2px 4px}
+.chk input{width:16px;height:16px;accent-color:var(--pink)}
+.dhead{display:flex;align-items:center;gap:8px;margin-top:6px;scroll-margin-top:90px}
+.dhead .dt{font-family:var(--digit);font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1;background:var(--ink);color:var(--yellow);padding:2px 8px}
+.dhead .wk{font-weight:900}
+.dhead.today .dt{background:var(--pink);color:#fff}
+.mhead{font-family:var(--poster);font-size:34px;color:var(--red);-webkit-text-stroke:1px var(--ink);margin-top:10px;scroll-margin-top:90px}
+.tag.st{background:var(--ink);color:var(--lime)}
+.tag.paid{background:var(--yellow)}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns .go{margin-top:0}
+.go.cal{background:var(--paper)}
+.det{margin-top:6px;font-size:13.5px}
+.det summary{cursor:pointer;font-family:var(--pixel);font-size:12.5px;color:var(--blue)}
+.det dl{margin:6px 0 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:3px 8px}
+.det dt{font-family:var(--pixel);font-size:12px;color:var(--mute)}
+.det dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:12px;background:var(--yellow);border:1.5px solid var(--ink);padding:2px 6px;margin-top:6px;display:inline-block}
+.cursor{position:absolute;width:26px;pointer-events:none}
+.recwin .inner{display:flex;flex-direction:column;gap:10px}
+.q{display:flex;flex-direction:column;gap:5px}
+.q .lab{font-family:var(--pixel);font-size:12px;background:var(--ink);color:var(--yellow);align-self:flex-start;padding:0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.pchip{border:2px solid var(--ink);background:var(--paper);padding:2px 10px;font-size:13.5px;box-shadow:2px 2px 0 var(--ink)}
+.pchip[aria-pressed="true"]{background:var(--lime);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.pchip.pk[aria-pressed="true"]{background:var(--pink);color:#fff}
+.pchip.yl[aria-pressed="true"]{background:var(--yellow)}
+.recbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:2px dashed var(--ink);padding-top:10px}
+.recbar .msg{font-family:var(--pixel);font-size:13px;flex:1;min-width:180px}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rc{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.rc .top{display:flex;gap:8px;align-items:center}
+.rc .dt{font-family:var(--digit);font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1;background:var(--ink);color:var(--yellow);padding:2px 6px}
+.rc .sc{margin-left:auto;font-family:var(--digit);font-size:13px;font-weight:700;letter-spacing:-.01em;background:var(--pink);color:#fff;padding:0 6px;border:1.5px solid var(--ink)}
+.rc h3{font-size:14.5px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.rc .why{display:flex;gap:4px;flex-wrap:wrap}
+.rc .why span{font-family:var(--pixel);font-size:11px;background:var(--lime);border:1px solid var(--ink);padding:0 4px}
+.rc .m{font-size:12.5px;color:var(--mute)}
+.rc .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+
+/* ---- override: plain collage panels instead of Win98 chrome ---- */
+.win{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:0}
+.bar{background:transparent;color:var(--ink);padding:14px 16px 4px;font-family:var(--display);font-weight:900;font-size:19px;letter-spacing:0;justify-content:flex-start}
+.bar span{white-space:normal}
+.bar::before{content:"";width:14px;height:14px;background:var(--pink);border:2px solid var(--ink);flex:0 0 auto}
+.recwin .bar::before{background:var(--lime)}
+.mapwin .bar::before{background:var(--yellow)}
+.ctrls,.menu{display:none!important}
+.inner{border:0;padding:10px 16px 16px;background:transparent}
+.mapwin .inner{background:transparent;padding:8px 12px 10px}
+.status{padding:0 16px 12px;font-size:11.5px;color:var(--mute)}
+.status span{border:0;padding:0}
+.fbtn{background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font-family:var(--display);font-size:13px}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fbtn.sm{font-size:12.5px;padding:2px 10px}
+.fbtn.mo{border-radius:0}
+.fbtn.mo:hover{background:var(--yellow)}
+.go{background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;font-family:var(--display);font-weight:700;padding:3px 12px}
+.go:not(.cal){background:var(--ink);color:var(--paper)}
+.go:hover{background:var(--pink);color:#fff}
+.star,.stamp{background:var(--paper);border:1.5px solid var(--ink);border-radius:50%;width:36px;height:36px}
+.star[aria-pressed="true"]{background:var(--yellow);border-color:var(--ink)}
+.stamp[aria-pressed="true"]{background:var(--lime);border-color:var(--ink)}
+.sel select,.pick input{border:1.5px solid var(--ink);border-radius:0}
+.ctl .lab,.q .lab{font-family:var(--display);font-weight:700}
+.pinG.edgeV .lbl,.pinG.edgeV .lblbg{opacity:1}
+.vdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vd{cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;text-align:left;background:var(--paper);border:1.5px solid var(--ink);padding:8px 10px;align-items:start}
+.vd:hover{background:var(--yellow)}
+.vd .no{width:38px;height:38px;border:2px solid var(--ink);background:var(--tile);display:grid;place-items:center;font-family:var(--digit);font-weight:700;font-size:16px}
+.vd.core .no{background:var(--pink);color:#fff}
+.vd b{font-weight:900;font-size:14px;display:block;line-height:1.35}
+.vd small{display:block;color:var(--mute);font-size:12px;line-height:1.4}
+.vd .now{font-size:11.5px;background:var(--lime);border:1px solid var(--ink);padding:0 4px;display:inline-block;margin-top:3px}
+
+.recbar{border-top:1px solid #DADAD6}
+.works{margin-top:8px;font-size:13px}.works summary{cursor:pointer;color:var(--sel);font-weight:600}.works ul{margin:6px 0 0;padding-left:18px;max-height:260px;overflow:auto}.works li{margin:2px 0}.works li span{color:var(--mute);font-size:12px}
+.vd .now.wk{background:var(--sky);color:#fff}
+.navl{display:inline-block;font-size:12px;margin-top:3px;margin-right:6px}
+.spot{cursor:pointer}.spot .sl{opacity:0;pointer-events:none}.spot:hover .sl,.spot:focus .sl{opacity:1}
+.mini.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px 16px}
+.mini.spots .row{grid-template-columns:28px minmax(0,1fr)}
+.mini.spots .dt{font-weight:900;font-size:16px}
+.mini.spots small{color:var(--mute)}
+/* ---------- 打卡本 ---------- */
+.ckbtn{background:var(--red);color:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:900;padding:4px 12px;font-size:13.5px;cursor:pointer;margin-top:8px}
+.ckbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ckbtn.done{background:var(--paper);color:var(--red)}
+.cktop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.ckprog{font-family:var(--digit);font-weight:700;font-size:20px;background:var(--ink);color:var(--yellow);padding:2px 10px}
+.ckbarw{flex:1 1 180px;height:14px;border:2px solid var(--ink);background:var(--paper);min-width:120px}
+.ckbarw i{display:block;height:100%;background:var(--red)}
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.slot{aspect-ratio:1;border:2px dashed var(--ink);background:var(--paper);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px;cursor:pointer;font:inherit;color:var(--ink);overflow:hidden}
+.slot .sn{font-family:var(--digit);font-weight:700;font-size:15px;color:var(--mute)}
+.slot .st{font-size:11px;line-height:1.25;margin-top:2px}
+.slot.got{border-style:solid;background:var(--sheet)}
+.slot.got img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.slot .ink{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:2.5px solid var(--red);border-radius:50%;color:var(--red);font-weight:900;font-size:10px;line-height:1.05;display:grid;place-items:center;transform:rotate(-14deg);background:rgba(255,255,255,.78);font-family:var(--digit)}
+.slot.got:not(.ph) .ink{position:static;margin-top:4px;width:48px;height:48px}
+.cktabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.diary{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.dcard{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:10px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dcard .ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:4px}
+.dcard .ph img{width:100%;aspect-ratio:1;object-fit:cover;border:1.5px solid var(--ink)}
+.dcard .ph img:only-child{aspect-ratio:4/3}
+.dcard h3{margin:0;font-size:15px;font-weight:900}
+.dcard .meta{font-size:12px;color:var(--mute)}
+.dcard .mood{font-size:12px;background:var(--yellow);border:1px solid var(--ink);padding:0 5px;align-self:flex-start}
+.dcard p{margin:0;font-size:13.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dcard .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+dialog.ck{border:2.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:var(--paper);color:var(--ink)}
+dialog.ck::backdrop{background:rgba(17,17,17,.45)}
+dialog.ck form{padding:16px;display:flex;flex-direction:column;gap:10px}
+dialog.ck h2{margin:0;font-size:20px;font-weight:900}
+dialog.ck label.l{font-size:12px;font-family:var(--pixel);background:var(--ink);color:var(--lime);align-self:flex-start;padding:0 6px}
+dialog.ck select,dialog.ck input[type=date],dialog.ck textarea{font:inherit;font-size:15px;border:2px solid var(--ink);padding:6px 8px;background:var(--paper);color:var(--ink);width:100%}
+dialog.ck textarea{min-height:110px;resize:vertical}
+.phrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.phrow .th{width:72px;height:72px;position:relative;border:1.5px solid var(--ink)}
+.phrow .th img{width:100%;height:100%;object-fit:cover}
+.phrow .th button{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-size:12px;line-height:1;padding:0;cursor:pointer}
+.phadd{width:72px;height:72px;border:2px dashed var(--ink);display:grid;place-items:center;font-size:12px;text-align:center;cursor:pointer;background:var(--sheet)}
+.phadd input{display:none}
+.moods{display:flex;gap:6px;flex-wrap:wrap}
+.dbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.ckmsg{font-size:12.5px;color:var(--mute);margin:0}
+.shareprev img{width:100%;border:2px solid var(--ink)}
+.pinStamp{pointer-events:none}
+.acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:8px 12px;font-size:13.5px}
+.acct .atxt{flex:1;min-width:160px}
+.adot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--w98)}
+.adot.on{background:var(--lime)}
+dialog.ck input[type=email],dialog.ck input[inputmode=numeric]{font:inherit;font-size:16px;border:2px solid var(--ink);padding:8px;background:var(--paper);color:var(--ink);width:100%}
+</style>
+</head><body>
+<div class="wrap">
+  <div id="confetti" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div>
+      <div class="tiles" aria-hidden="true"><span class="tile">迴<sub>3</sub></span><span class="tile p">圈<sub>1</sub></span><span class="tile">超<sub>2</sub></span><span class="tile g">展<sub>0</sub></span><span class="tile y">開<sub>1</sub></span></div>
+      <h1 class="big">府城<span class="gr">迴圈</span><br>小地圖</h1>
+      <span class="poj">Ū-êng lâi chē! Tâi-lâm</span>
+      <span class="sub">臺南藝術雙年展 2026.10.31 → 2027.03.01</span>
+    </div>
+    <svg class="stool" viewBox="0 0 200 220" role="img" aria-label="紅色塑膠椅">
+      <path d="M28 40 L172 40 L184 64 L16 64 Z" fill="#E8231F" stroke="#111" stroke-width="3"/>
+      <g fill="none" stroke="#9E1010" stroke-width="2.5"><path d="M44 46h112M40 52h120M36 58h128"/><path d="M60 42v20M80 42v20M100 42v20M120 42v20M140 42v20"/></g>
+      <path d="M22 64 L44 64 L56 206 L34 206 Z M178 64 L156 64 L144 206 L166 206 Z" fill="#E8231F" stroke="#111" stroke-width="3"/>
+      <path d="M44 64 L156 64 L150 150 L50 150 Z" fill="#E8231F" stroke="#111" stroke-width="3"/>
+      <path d="M62 82 Q100 70 138 82 L134 134 Q100 122 66 134 Z" fill="#F4F4EE" stroke="#111" stroke-width="3"/>
+      <rect x="70" y="92" width="30" height="20" fill="#FFE600" stroke="#111" stroke-width="2" transform="rotate(-10 85 102)"/>
+      <circle cx="118" cy="108" r="11" fill="#FF2E9A" stroke="#111" stroke-width="2"/>
+      <path d="M158 92 l8 4 l-3 8 l-8 -4z" fill="#39E046" stroke="#111" stroke-width="2"/>
+      <path d="M30 168 h40 M130 168 h40" stroke="#111" stroke-width="3"/>
+    </svg>
+  </header>
+
+  <div class="acct" id="acct" hidden></div>
+
+  <div class="manual">怕漏掉？這張地圖會：照官網的「系列活動、地點、需報名、需付費」篩選，有活動的地點<b>發黃光</b>，講座和工作坊<b class="pk">發粉紅光</b>，日期磚右下角的數字是當天場次，需要報名的提早亮紅燈，去過的可以蓋章。</div>
+
+  <section class="today" id="today" aria-label="今日概況"></section>
+
+  <section class="win recwin" aria-label="活動推薦">
+    <div class="bar"><span>活動推薦・選一選，幫你挑</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+    <div class="inner">
+      <div class="q"><span class="lab">Q1 想做什麼？（可複選）</span><div class="chips" id="qDo"></div></div>
+      <div class="q"><span class="lab">Q2 對什麼有興趣？（可複選）</span><div class="chips" id="qTopic"></div></div>
+      <div class="q"><span class="lab">Q3 預算和時段</span><div class="chips" id="qMore"></div></div>
+      <div class="recbar"><span class="msg" id="recMsg"></span><button class="fbtn" id="recGlow">▶ 在地圖上發光</button><button class="fbtn" id="recReset">清除</button></div>
+      <div class="recs" id="recs"></div>
+    </div>
+  </section>
+
+  <nav class="strip" aria-label="選擇日期">
+    <div class="days" id="days"></div>
+    <label class="pick" for="datePick">跳到某天<input type="date" id="datePick" min="2026-10-31" max="2027-03-01"></label>
+  </nav>
+
+  <section class="main">
+    <div class="win mapwin">
+      <div class="bar"><span id="mapTitle">府城地圖</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="menu"><span><u>檔</u>案</span><span><u>檢</u>視</span><span><u>發</u>光</span><span><u>說</u>明</span></div>
+      <div class="inner">
+        <svg id="map" viewBox="0 0 1300 1180" role="img" aria-label="臺南中西區展點示意地圖"></svg>
+        <div class="legend"><span><i class="p"></i>講座・工作坊</span><span><i class="y"></i>其他活動</span><span><i></i>展點</span><span><i style="background:#FF8A3D;transform:rotate(45deg)"></i>美食</span><span><i style="background:var(--cyan);transform:rotate(45deg)"></i>特色店</span><button class="fbtn sm" id="spotT" aria-pressed="true">顯示吃吃逛逛</button></div>
+      </div>
+      <div class="status"><span>示意圖，位置依地址手繪，方向和相對位置大致正確；要去之前請按「導航」看 Google 地圖。</span><span id="pinCount"></span></div>
+    </div>
+
+    <div class="win">
+      <div class="bar"><span id="listTitle">今天的活動</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="inner">
+        <div class="ctl">
+          <div class="row" id="views" role="group" aria-label="檢視"></div>
+          <div class="row" id="months" role="group" aria-label="月份"></div>
+          <div class="lab">系列活動</div>
+          <div class="row" id="strands" role="group" aria-label="系列活動"></div>
+          <div class="row">
+            <label class="sel" for="venueSel">地點 <select id="venueSel"></select></label>
+            <label class="chk"><input type="checkbox" id="fReg"> 需報名</label>
+            <label class="chk"><input type="checkbox" id="fPaid"> 需付費</label>
+          </div>
+        </div>
+        <div id="venuebar"></div>
+        <div class="list" id="list"></div>
+        <details class="exh" id="exhBox"><summary id="exhSum"></summary><ul id="exhList"></ul></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="win" aria-label="全部展點">
+    <div class="bar"><span>32 個展點・點一下在地圖上找</span></div>
+    <div class="inner"><p style="margin:0 0 10px;font-size:13px;color:var(--mute)">官網編號 01–16 是主展區，17–32 是衛星展區。藍色編號是要買雙年展門票的三館。點一下可以看那裡的活動和展出作品（共 154 件）。</p><div class="vdir" id="vdir"></div></div>
+  </section>
+
+  <section class="win" aria-label="附近美食與特色店">
+    <div class="bar"><span>府城吃吃逛逛・展點附近</span></div>
+    <div class="inner"><p style="margin:0 0 10px;font-size:13px;color:var(--mute)">挑展點步行可到的老店和小店。營業時間常變動，出發前按「導航」看 Google 地圖上的最新資訊。點地圖上的展點，也會列出它附近 700 公尺內的店。</p><div class="mini spots" id="spotList"></div></div>
+  </section>
+
+  <section class="win" aria-label="府城打卡本" id="ckSec">
+    <div class="bar"><span>府城打卡本・去過就蓋章</span></div>
+    <div class="inner">
+      <p class="ckmsg" style="margin-bottom:10px">到了展點或店家，按「打卡」蓋章，可以放最多 4 張照片、寫心得。做成分享卡就能傳給朋友或發限動。卡片上只有地點、日期和你寫的字，不會放任何個人資料。</p>
+      <div class="cktop"><span class="ckprog" id="ckProg">0 / 32</span><div class="ckbarw"><i id="ckBar" style="width:0"></i></div><button class="ckbtn" id="ckNew">＋ 打卡</button></div>
+      <div class="cktabs" id="ckTabs"><button class="fbtn" data-t="v" aria-pressed="true">32 個展點</button><button class="fbtn" data-t="s" aria-pressed="false">吃吃逛逛</button></div>
+      <div class="ckgrid" id="ckGrid"></div>
+      <p class="ckmsg" id="ckStore" style="margin-top:10px"></p>
+      <div class="diary" id="diary"></div>
+    </div>
+  </section>
+
+  <dialog class="ck" id="ckDlg"><form method="dialog" id="ckForm">
+    <h2 id="ckTitle">打卡</h2>
+    <label class="l" for="ckPlace">地點</label><select id="ckPlace"></select>
+    <label class="l" for="ckDate">日期</label><input type="date" id="ckDate">
+    <span class="l" style="font-size:12px;font-family:var(--pixel);background:var(--ink);color:var(--lime);align-self:flex-start;padding:0 6px">照片（最多 4 張）</span>
+    <div class="phrow" id="ckPhotos"></div>
+    <span class="l" style="font-size:12px;font-family:var(--pixel);background:var(--ink);color:var(--lime);align-self:flex-start;padding:0 6px">心情</span>
+    <div class="moods" id="ckMoods"></div>
+    <label class="l" for="ckNote">心得</label><textarea id="ckNote" maxlength="1000" placeholder="看到什麼、印象最深的作品、下次想帶誰來……"></textarea>
+    <p class="ckmsg" id="ckErr" role="status"></p>
+    <div class="dbtns"><button type="button" class="fbtn" id="ckDel" hidden>刪除這筆</button><button type="button" class="fbtn" id="ckCancel">取消</button><button type="button" class="ckbtn" id="ckSave" style="margin:0">蓋章！</button></div>
+  </form></dialog>
+
+  <dialog class="ck" id="shDlg"><form method="dialog" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+    <h2>分享卡</h2>
+    <div class="shareprev" id="shPrev"></div>
+    <p class="ckmsg" id="shMsg">手機上可以長按圖片儲存。</p>
+    <div class="dbtns"><button type="button" class="fbtn" id="shCopy">複製心得文字</button><button type="button" class="fbtn" id="shSave">存成圖片</button><button type="button" class="ckbtn" id="shShare" style="margin:0">分享</button><button type="button" class="fbtn" id="shClose">關閉</button></div>
+  </form></dialog>
+
+  <dialog class="ck" id="lgDlg"><form method="dialog" onsubmit="return false">
+    <h2>登入 / 註冊</h2>
+    <div id="lgStep1" style="display:flex;flex-direction:column;gap:10px">
+      <p class="ckmsg">輸入 email，我們會寄一封登入信給你，不用設密碼。第一次登入就會自動建立帳號。</p>
+      <label class="l" for="lgEmail">Email</label><input type="email" id="lgEmail" autocomplete="email" placeholder="you@example.com">
+      <div class="dbtns"><button type="button" class="fbtn" id="lgClose">取消</button><button type="button" class="ckbtn" id="lgSend" style="margin:0">寄登入信</button></div>
+    </div>
+    <div id="lgStep2" hidden style="display:flex;flex-direction:column;gap:10px">
+      <p class="ckmsg">信寄出了！打開信，按裡面的連結就會登入（一兩分鐘內沒收到，看一下垃圾郵件）。如果信裡有數字驗證碼，也可以直接輸入：</p>
+      <label class="l" for="lgCode">驗證碼</label><input inputmode="numeric" id="lgCode" autocomplete="one-time-code" maxlength="10" placeholder="6 位數字">
+      <div class="dbtns"><button type="button" class="fbtn" id="lgBack">換一個 email</button><button type="button" class="ckbtn" id="lgVerify" style="margin:0">確認</button></div>
+    </div>
+    <p class="ckmsg" id="lgMsg" role="status"></p>
+  </form></dialog>
+
+  <section class="lower">
+    <div class="win">
+      <div class="bar"><span>報名雷達</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="inner"><p>接下來 30 天要報名的活動。紅標是 7 天內。</p><div class="mini" id="radar"></div></div>
+    </div>
+    <div class="win">
+      <div class="bar"><span>我的收藏</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="inner"><p>按 ☆ 收藏，按 印 蓋章表示去過。登入後會跟著帳號走。</p><div class="mini" id="favs"></div><div class="stamps" id="stamps"></div></div>
+    </div>
+    <div class="win">
+      <div class="bar"><span>票券小抄</span><span class="ctrls"><i>_</i><i>□</i><i>×</i></span></div>
+      <div class="inner">
+        <div class="tix">
+          <div class="ticket rec"><span>雙日票<em>推薦</em></span><b>NT$300</b></div>
+          <div class="ticket"><span>一日票</span><b>NT$200</b></div>
+          <div class="ticket"><span>藝術護照（無限次）</span><b>NT$2,000</b></div>
+        </div>
+        <p>只有臺南市美術館、國家美術館籌備處、孔廟三館要門票，ibon 買電子票。講座和工作坊另外報名、另外收費。票根到弎畫廊八折、文鼎留聲博物館九折。</p>
+        <p>南美館週六開到 21:00，週一休館。孔廟週五、六開到 21:00。</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">資料整理自 <a href="https://tainanbiennial.org/events" target="_blank" rel="noopener">tainanbiennial.org</a>（2026-11-27）・活動若有異動以官網為準</p>
+</div>
+
+<script>
+// ---------- venues ----------
+const V = {
+  tam:{n:"臺南市美術館",lat:22.9911,lng:120.2034,h:"週二至週日 10:00–18:00，週六到 21:00，週一休",a:"中西區南門路37號",t:"憑雙年展票券"},
+  tnam:{n:"國家美術館籌備處",lat:22.9899,lng:120.2023,h:"週二至週日 10:00–18:00，週六到 21:00",a:"中西區忠義路二段1號",t:"憑雙年展票券"},
+  park:{n:"湯德章紀念公園",lat:22.99265,lng:120.20511,h:"全日開放；藤本壯介《The Loop》12/5 起開放參觀",a:"中西區民生路1號",t:"免費"},
+  lit:{n:"國立臺灣文學館",lat:22.9915,lng:120.2046,h:"週二至週日 9:00–18:00",a:"中西區湯德章大道1號"},
+  lib:{n:"中西區圖書館",lat:22.9930,lng:120.2062,h:"週二至週六 08:30–20:30，週日到 17:30",a:"中西區湯德章大道3號"},
+  yeh:{n:"葉石濤文學紀念館",lat:22.9912,lng:120.2042,h:"週三至週日 09:00–17:00",a:"中西區友愛街8之3號"},
+  conf:{n:"臺南孔廟",lat:22.99028,lng:120.20417,h:"每日 08:30–17:30，週五、六到 21:00",a:"中西區南門路2號",t:"憑雙年展票券"},
+  aiguo:{n:"愛國婦人會館",lat:22.9892,lng:120.2017,h:"週二至週日 09:00–17:00",a:"中西區府前路一段195號"},
+  court:{n:"司法博物館",lat:22.9885,lng:120.1998,h:"週二至週日 09:00–17:00",a:"中西區府前路一段307號"},
+  chenghuang:{n:"臺灣府城隍廟",lat:22.9968,lng:120.2052,h:"每日 06:00–21:00",a:"中西區青年路133號"},
+  bbart:{n:"B.B.ART",lat:22.9942,lng:120.2004,h:"週二至週日 11:30–19:00",a:"中西區民權路二段48號"},
+  quanmei:{n:"全美戲院",lat:22.9897,lng:120.2006,h:"週二至週日 12:00–18:00",a:"中西區永福路二段187號"},
+  tamplus:{n:"TAM+藝術之森",lat:23.0008,lng:120.2108,h:"週二至週日 10:00–12:00、13:00–17:00",a:"北區公園南路89號（臺南公園內）"},
+  san:{n:"弎畫廊",lat:23.0002,lng:120.2075,h:"週二至週六 10:00–18:00",a:"北區公園南路21號",t:"票根八折"},
+  abs:{n:"絕對空間",lat:22.9912,lng:120.1958,h:"週三至週日 13:00–19:00，週二預約",a:"中西區民生路一段205巷11號"},
+  fudu:{n:"府都建築館（安平）",lat:22.9990,lng:120.1925,far:"← 安平 約 4 公里",h:"平日 10:00–12:00、13:30–17:30；週末 13:00–17:00",a:"安平區安北路722巷128號"},
+  hayashi:{n:"林百貨",lat:22.9918,lng:120.2023,h:"每日 11:00–21:00",a:"中西區忠義路二段63號4樓"},
+  guandi:{n:"八吉境關帝廳",lat:22.9900,lng:120.2011,h:"每日 07:00–18:00",a:"中西區友愛街40巷11號"},
+  youai:{n:"友愛街旅館",lat:22.9897,lng:120.1988,h:"全日開放",a:"中西區友愛街115巷5號"},
+  dehong:{n:"德鴻畫廊",lat:22.9938,lng:120.2056,h:"週二至週六 11:00–19:00",a:"中西區中山路1號"},
+  taiping:{n:"太平境教會＋公園路8號",lat:22.9946,lng:120.2072,h:"公園路8號 週二至週日 12:00–18:00",a:"中西區公園路6、8號"},
+  tiantan:{n:"天壇（天公廟）",lat:22.9947,lng:120.2021,h:"每日 06:00–21:00",a:"中西區忠義路二段84巷16號"},
+  wending:{n:"文鼎留聲博物館",lat:22.9938,lng:120.1977,h:"週三至週日 10:00–17:30",a:"中西區民權路二段162號",t:"須購票，票根九折"},
+  caoji:{n:"艸祭Book inn",lat:22.9877,lng:120.2026,h:"週三至週日 12:00–18:00",a:"中西區南門路71號"},
+  zhen:{n:"珍藝術空間",lat:22.9893,lng:120.2070,h:"12/1 起 週二至四 13:00–19:00，週五至日 15:00–21:00",a:"中西區開山路61號"},
+  shanqian:{n:"山前世界",lat:22.9896,lng:120.2047,h:"週二至週日 12:00–18:00",a:"中西區府前路一段139號"},
+  hippo:{n:"海馬迴光畫館",lat:22.9995,lng:120.2015,h:"週三至週日 14:00–20:00",a:"中西區成功路83號2樓"},
+  corner:{n:"小轉角",lat:22.9855,lng:120.2105,h:"12/19–1/24 週四至週日 11:00–17:00",a:"中西區開山路235巷13號"},
+  ganle:{n:"甘樂阿舍美術館",lat:23.0040,lng:120.2040,h:"週三至週六 12:00–17:00",a:"北區北忠街139號"},
+  mula:{n:"暮拉多元藝術空間",lat:22.9952,lng:120.1985,h:"每日 10:30–19:00",a:"中西區國華街三段15號"},
+  zhuxi:{n:"竹溪禪寺",lat:22.9805,lng:120.2080,h:"週二至週日 09:00–16:00",a:"南區體育路87號"},
+  proto:{n:"原型一號宅",lat:22.9915,lng:120.2212,h:"週五至週日 13:00–17:00",a:"東區長東街145巷18號"},
+  nancheng:{n:"南埕衖事",lat:22.9968,lng:120.1972,h:"依活動",a:"中西區（走讀集合點）"},
+  puji:{n:"普濟殿",lat:22.9988,lng:120.1993,h:"依活動",a:"中西區普濟街"},
+  kanxi:{n:"看西街教會",lat:23.0004,lng:120.1978,h:"走讀集合點",a:"中西區"},
+  hele:{n:"河樂廣場",lat:22.9926,lng:120.1950,h:"全日開放",a:"中西區中正路西端"},
+  xintai:{n:"新泰興被服廠",lat:22.9925,lng:120.1972,h:"依展覽",a:"中西區中正路271巷6-1號"},
+  fuxing:{n:"復興市場",lat:22.9885,lng:120.2155,h:"實境遊戲出發點",a:"東門圓環附近"},
+  thauke:{n:"Thau Ke 頭家",off:true,a:"官網未列地址"},
+  beimen:{n:"北門三寮灣",off:true,a:"臺南北門區，需自行前往"},
+  pingtung:{n:"屏東瑪家禮納里",off:true,a:"屏東縣，需自行前往"}
+};
+
+// ---------- events (from 2026-11-27 onward) ----------
+// d:date, e:end date for exhibitions, t:time, n:name, k:type, v:venue, p:place text, f:fee, r:needs sign-up, u:link
+const F="https://forms.gle/", ACC="https://www.accupass.com/event/", IBON="https://tour.ibon.com.tw/event/6ae1699766c9937463dee7bc", NAN="https://docs.google.com/forms/d/e/1FAIpQLSd_ub7ShkojcjzfItL1DZVaZGOOh0haf3YC30ZRoMHCJSSz0A/viewform", SUGATA="https://www.opentix.life/event/2110293988239908864";
+const E = [
+ // exhibitions running in this period
+ {d:"2026-10-31",e:"2026-12-31",n:"後市場：流變啟示錄",k:"展覽",v:"thauke"},
+ {d:"2026-10-31",e:"2026-11-30",n:"流動的絲路",k:"展覽",v:"taiping",p:"公園路8號"},
+ {d:"2026-10-31",e:"2026-11-29",n:"浮日",k:"展覽",v:"mula"},
+ {d:"2026-10-31",e:"2026-11-30",n:"經典建築的次文化想像",k:"展覽",v:"taiping",p:"公園路8號"},
+ {d:"2026-10-31",e:"2026-11-30",n:"迴圈破局：命運重生軍",k:"展覽",v:"taiping",p:"公園路8號"},
+ {d:"2026-10-31",e:"2027-03-01",n:"趨光",k:"展覽",v:"zhen"},
+ {d:"2026-10-31",e:"2027-03-01",n:"跨世紀竹溪禪寺佛教文物展",k:"展覽",v:"zhuxi"},
+ {d:"2026-11-04",e:"2026-12-12",n:"表千家茶人器物展",k:"展覽",v:"ganle"},
+ {d:"2026-11-10",e:"2027-03-01",n:"遇見小花／圓環頂時空事件簿實境遊戲",k:"展覽",v:"fuxing",p:"復興市場出發，東門圓環周邊"},
+ {d:"2026-11-14",e:"2027-03-01",n:"建築的無限可能：從 WOOD 材料到環境迴圈的超展開",k:"展覽",v:"proto",r:1,u:F+"7zXm4vfAgVezdRPv7"},
+ {d:"2026-11-21",e:"2027-03-01",n:"日常與麵包（Yu Sora）",k:"展覽",v:"dehong"},
+ {d:"2026-12-05",e:"2027-03-01",n:"藤本壯介《The Loop 迴圈／打開的環》",k:"展覽",v:"park",f:"免費"},
+ {d:"2026-12-12",e:"2027-02-28",n:"踅｜PURSUIT",k:"展覽",v:"mula"},
+ {d:"2026-12-16",e:"2027-02-27",n:"能量風景——曾英棟個展",k:"展覽",v:"ganle"},
+ {d:"2026-12-19",e:"2027-01-24",n:"日常風景採集計劃－微型櫥窗展",k:"展覽",v:"corner",f:"採預約制",r:1},
+ {d:"2026-12-26",e:"2027-01-31",n:"街拍記 2026——此路不通的施工漫遊",k:"展覽",v:"hippo"},
+ {d:"2027-01-02",e:"2027-02-02",n:"河布織組合：紡織、運河、西市場",k:"展覽",v:"xintai"},
+ // dated events
+ {d:"2026-11-28",t:"14:00-17:00",n:"環境藝術講座—陳宣誠＋黃婉雯",k:"講座",v:"fudu"},
+ {d:"2026-11-29",t:"14:00-16:00",n:"〈遊街－噍吧哖事件城市劇場〉播映會",k:"放映",v:"court",p:"第三法庭",r:1,u:ACC+"2610210830313456060850"},
+ {d:"2026-11-29",t:"14:00-16:00",n:"你算哪根蔥？（非）蔥農盆栽製作｜市區場",k:"工作坊",v:"aiguo"},
+ {d:"2026-11-29",t:"15:30-17:00",n:"石虎爺入神儀式",k:"其他",v:"puji"},
+ {d:"2026-12-02",t:"18:30-20:30",n:"《夜間速寫》在丰禾物食老屋裡畫下相遇的片刻",k:"工作坊",v:"corner",r:1,u:F+"xE39PoZP7FEJyztK6"},
+ {d:"2026-12-05",t:"14:00-16:00",n:"七條通新聞社 Open Studio 民眾編輯行動",k:"工作坊",v:"lib"},
+ {d:"2026-12-05",t:"15:00-17:00",n:"迴圈．超展開遊行（舞龍、華蓋花車）",k:"其他",v:"hele",p:"中正路河樂廣場集合",f:"免費"},
+ {d:"2026-12-06",t:"14:00-16:00",n:"空間藝術講座—黃姍姍",k:"講座",v:"fudu"},
+ {d:"2026-12-09",t:"18:30-20:30",n:"《建築水彩繪畫課》墨田北齋美術館",k:"工作坊",v:"corner",r:1,u:F+"rZjW1iQwoqzjQg4h9"},
+ {d:"2026-12-12",t:"14:00-16:00",n:"都市藝術講座—李清志",k:"講座",v:"fudu"},
+ {d:"2026-12-12",t:"14:00-21:00",n:"藝術夜間市集「光圈◎市集」",k:"市集",v:"tam",p:"中央廊道、榕樹中庭、館外及珍藝術1樓",f:"有門票即可，不另收費"},
+ {d:"2026-12-12",t:"14:30-16:00",n:"趨勢文學兒童劇場《夏天默默做的幾件事》",k:"表演",v:"tam",p:"跨域展演廳"},
+ {d:"2026-12-13",t:"09:30-17:30",n:"2028 臺南藝術雙年展駐地藝術家計畫論壇",k:"講座",v:"lit",p:"1F 演講廳",f:"需購票，票價待公布"},
+ {d:"2026-12-13",t:"14:00-20:00",n:"藝術夜間市集「光圈◎市集」",k:"市集",v:"tam",p:"中央廊道、榕樹中庭、館外及珍藝術1樓",f:"有門票即可，不另收費"},
+ {d:"2026-12-13",t:"17:00-18:30",n:"藤本壯介來到臺南：城市裡的新風景（夜行走讀）",k:"走讀",v:"nancheng",f:"每人 $300，額滿為止",r:1,u:NAN},
+ {d:"2026-12-18",t:"19:00-21:00",n:"公視《小轉角的修復之旅》首映座談",k:"放映",v:"corner"},
+ {d:"2026-12-19",t:"11:00-17:00",n:"《日常風景採集計畫》微型櫥窗展開幕",k:"其他",v:"corner",r:1,u:F+"HyLnKPytBGmyXyRL7"},
+ {d:"2026-12-19",t:"13:00-17:00",n:"纖維藝術工作坊（藝術家武玉玲）",k:"工作坊",v:"pingtung"},
+ {d:"2026-12-19",t:"19:00 / 20:30",n:"雞屎藤舞蹈劇場《時代之身—SUGATA》",k:"表演",v:"tam",p:"中央廊道",f:"售票",r:1,u:SUGATA},
+ {d:"2026-12-20",t:"14:00-16:00",n:"原型迴圈之木構住宅建築導覽",k:"導覽",v:"proto",f:"免費，限 30 位",r:1,u:F+"7zXm4vfAgVezdRPv7"},
+ {d:"2026-12-20",t:"19:00 / 20:30",n:"雞屎藤舞蹈劇場《時代之身—SUGATA》",k:"表演",v:"tam",p:"中央廊道",f:"售票",r:1,u:SUGATA},
+ {d:"2026-12-20",t:"19:00-20:30",n:"國影影像放映：無言的山丘",k:"放映",v:"caoji"},
+ {d:"2026-12-25",t:"10:00-18:00",n:"《冬日故事禮物》小轉角耶誕親子市集",k:"市集",v:"corner"},
+ {d:"2026-12-26",t:"09:00-12:00",n:"迴圈走讀：臺南與世界交會的時刻",k:"走讀",v:"kanxi",p:"看西街教會集合",f:"$200/人，限 16 人",r:1,u:F+"xfCTNxqvqWYZPrCc9"},
+ {d:"2026-12-26",t:"13:00-17:00",n:"這什麼鳥生活！書寫討論會",k:"工作坊",v:"aiguo"},
+ {d:"2026-12-26",t:"14:30-16:30",n:"聲音計劃｜《神與城之間｜歲末酬神》",k:"表演",v:"zhuxi"},
+ {d:"2026-12-26",t:"15:00",n:"街拍記 2026 開幕演出",k:"表演",v:"hippo"},
+ {d:"2026-12-26",t:"17:00-18:30",n:"臺南，原來可以這樣走：從南埕衖事到藤本壯介",k:"走讀",v:"nancheng",f:"每場 $300，額滿為止",r:1,u:NAN},
+ {d:"2026-12-27",t:"19:00-20:30",n:"國影影像放映：回來安平港",k:"放映",v:"taiping",p:"太平境教會副堂"},
+ {d:"2026-12-30",t:"18:00-21:00",n:"《年曆裝幀》松果發射計畫",k:"工作坊",v:"corner"},
+ {d:"2027-01-02",t:"19:00-20:30",n:"國影影像放映：三鳳震武林",k:"放映",v:"shanqian"},
+ {d:"2027-01-03",t:"13:30-16:30",n:"百虎尋福七路徑：藥虎虎路線（林荃荃×謝美鈴）",k:"導覽",v:"hayashi",f:"$1,200/人，限 20 人，ibon 報名",r:1,u:IBON},
+ {d:"2027-01-09",t:"10:00-12:30",n:"《圓形裝幀》圓來如此｜繞一圈．再展開",k:"工作坊",v:"corner"},
+ {d:"2027-01-09",t:"13:30-18:00",n:"《竹編桌燈手作課》山傑號竹工",k:"工作坊",v:"corner"},
+ {d:"2027-01-10",t:"11:00-14:00",n:"《圓形食物》黏人的土地黏人的米餐會",k:"其他",v:"corner",r:1,u:F+"rXTMuqjEQ1yRRmAE9"},
+ {d:"2027-01-10",t:"13:30-16:30",n:"百虎尋福七路徑：城隍虎路線（林荃荃×蔡濰任）",k:"導覽",v:"wending",f:"$1,200/人，限 20 人，ibon 報名",r:1,u:IBON},
+ {d:"2027-01-13",t:"18:30-20:30",n:"《羊年年畫》手作",k:"工作坊",v:"corner"},
+ {d:"2027-01-16",t:"10:00-11:30",n:"《閱讀建築》建築類型（下）顏茂倉",k:"講座",v:"corner",r:1,u:F+"DgmiaJDnx5BRAuA7A"},
+ {d:"2027-01-16",t:"14:00-16:00",n:"《家的樣子》小轉角建築探索工作坊",k:"工作坊",v:"corner",r:1,u:F+"omPYNYzZF2UTCTcK6"},
+ {d:"2027-01-16",t:"14:00-17:00",n:"建築藝術講座—簡學義＋劉國滄",k:"講座",v:"fudu"},
+ {d:"2027-01-16",t:"19:30-21:00",n:"聲音計劃｜1626：撥弦的兩端",k:"表演",v:"guandi"},
+ {d:"2027-01-17",t:"13:30-16:30",n:"百虎尋福七路徑：南廠虎路線（林荃荃×陳立凡）",k:"導覽",v:"youai",f:"$1,200/人，限 20 人，ibon 報名",r:1,u:IBON},
+ {d:"2027-01-23",t:"09:00-14:00",n:"《家的餐桌》水仙宮市場走讀・共煮共食工作坊",k:"工作坊",v:"corner",r:1,u:F+"dNLLX8251qA5kSoXA"},
+ {d:"2027-01-23",t:"17:00-18:30",n:"「魔法屋正在等待一個故事」成果發表 feat. Joshua Sofaer",k:"表演",v:"tamplus"},
+ {d:"2027-01-24",t:"17:00-18:30",n:"一座圓環，一件作品，一段臺南故事（夜行走讀）",k:"走讀",v:"nancheng",f:"每場 $300，額滿為止",r:1,u:NAN},
+ {d:"2027-01-30",t:"14:00-17:00",n:"「環．境迴圈」講座",k:"講座",v:"lit",p:"1F 演講廳",f:"預計收費，報名資訊待公告",r:1},
+ {d:"2027-01-31",t:"13:30-16:30",n:"百虎尋福七路徑：開山虎路線（林荃荃×李育昇）",k:"導覽",v:"caoji",f:"$1,200/人，限 20 人，ibon 報名",r:1,u:IBON},
+ {d:"2027-01-31",t:"18:00-20:00",n:"府城魔幻夜「電氣神將」出巡踩街",k:"表演",v:"puji",p:"集福宮－普濟殿"},
+ {d:"2027-02-01",t:"18:40",n:"府城魔幻夜「電氣神將」普濟燈會點燈",k:"表演",v:"puji"},
+ {d:"2027-02-04",t:"15:00-16:00",n:"聲音計畫｜文鼎留聲博物館 x 華之和音",k:"表演",v:"wending",f:"咖啡廳低消入場"},
+ {d:"2027-02-13",t:"14:00-16:00",n:"迴圈倡議",k:"其他",v:"shanqian"},
+ {d:"2027-02-14",t:"12:00-17:00",n:"阮英俊：越南移民花園派對",k:"其他",v:"tam",p:"中庭花園、藝術露台",f:"有門票即可"},
+ {d:"2027-02-14",t:"13:30-16:30",n:"百虎尋福七路徑：五條港虎路線（林荃荃×王傑）",k:"導覽",v:"shanqian",f:"$1,200/人，限 20 人，ibon 報名",r:1,u:IBON},
+ {d:"2027-02-17",t:"17:30-19:30",n:"《建築水彩繪畫課》新橋裡的懸浮與秩序",k:"工作坊",v:"corner"},
+ {d:"2027-02-20",t:"14:00-17:00",n:"建築創作講座—翁廷楷＋許棕宣",k:"講座",v:"fudu"},
+ {d:"2027-02-20",t:"15:00-16:00",n:"唱盤上的府城記憶（文鼎留聲博物館）",k:"表演",v:"tam",p:"中央廊道",f:"有門票即可"},
+ {d:"2027-02-21",t:"15:00-16:00",n:"文鼎留聲博物館 x 黃裕元老師",k:"表演",v:"tam",p:"中央廊道",f:"有門票即可"},
+ {d:"2027-02-27",t:"10:00-18:00",n:"徵！紅蔥頭農夫｜收蔥頭",k:"工作坊",v:"beimen",r:1},
+ {d:"2027-02-28",t:"14:00-17:00",n:"城市祈禱向天敬拜活動",k:"其他",v:"park",r:1},
+ {d:"2027-03-01",t:"15:00-16:00",n:"回顧與展望｜張玉璜對談",k:"講座",v:"tam",p:"中央廊道",f:"有門票即可"}
+];
+E.forEach((ev,i)=>ev.id="e"+i+"_"+ev.d.replace(/-/g,"")+"_"+ev.n.length);
+
+const KC={講座:["講","--pink","#fff"],工作坊:["工","--yellow","#111"],導覽:["導","--lime","#111"],走讀:["走","--lime","#111"],表演:["演","--violet","#fff"],放映:["映","--cyan","#111"],市集:["市","--blue","#fff"],其他:["他","--tile","#111"],展覽:["展","--tile","#111"]};
+const BIG=k=>k==="講座"||k==="工作坊";
+const WK="日一二三四五六";
+
+function tpeToday(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}}
+const START="2026-10-31", END="2027-03-01";
+const TODAY=tpeToday();
+const dObj=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(Date.UTC(a,b-1,c))};
+const dStr=o=>o.toISOString().slice(0,10);
+const addD=(s,n)=>{const o=dObj(s);o.setUTCDate(o.getUTCDate()+n);return dStr(o)};
+const diff=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5);
+const md=s=>{const o=dObj(s);return (o.getUTCMonth()+1)+"/"+o.getUTCDate()};
+const wd=s=>WK[dObj(s).getUTCDay()];
+let sel=TODAY<START?START:(TODAY>END?END:TODAY);
+let venueSel=null, kindSel="全部";
+
+let prefSync=()=>{};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}prefSync()}};
+let favs=new Set(store.get("tb_favs")), done=new Set(store.get("tb_done"));
+const dayEvents=s=>E.filter(e=>!e.e&&e.d===s).sort((a,b)=>(a.t||"").localeCompare(b.t||""));
+const dayExh=s=>E.filter(e=>e.e&&e.d<=s&&e.e>=s);
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+// seeded random so the collage is the same each visit
+let seed=528;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+
+function confetti(){
+  const box=document.getElementById("confetti"), cols=["--pink","--lime","--yellow","--blue","--red","--cyan","--ink"];
+  const h=Math.max(document.querySelector(".wrap").scrollHeight,1600);
+  let s="";
+  for(let i=0;i<26;i++){
+    const x=Math.floor(rnd()*36)*34, y=Math.floor(rnd()*(h/34))*34;
+    s+=`<i style="left:${x}px;top:${y}px;background:var(${cols[Math.floor(rnd()*cols.length)]})"></i>`;
+  }
+  box.innerHTML=s;
+}
+
+function renderToday(){
+  const t=dayEvents(TODAY), big=t.filter(e=>BIG(e.k));
+  const nb=E.filter(e=>!e.e&&BIG(e.k)&&e.d>=TODAY).sort((a,b)=>a.d.localeCompare(b.d)||(a.t||"").localeCompare(b.t||""))[0];
+  const left=Math.max(0,diff(TODAY,END));
+  const when=nb?(nb.d===TODAY?"今天":(diff(TODAY,nb.d)===1?"明天":diff(TODAY,nb.d)+" 天後")):"";
+  document.getElementById("today").innerHTML=`
+   <div class="stk a"><span class="n">${md(TODAY)}(${wd(TODAY)})</span><span class="l">TODAY 今天</span></div>
+   <div class="stk b"><span class="n">${t.length}</span><span class="l">今天的活動</span></div>
+   <div class="stk c"><span class="n">${big.length}</span><span class="l">講座・工作坊</span></div>
+   ${nb?`<div class="stk d"><span class="l">▶ NEXT 下一場講座/工作坊・${when}</span><span class="n">${esc(nb.n)}</span><span class="l">${md(nb.d)} ${esc(nb.t||"")} @ ${esc(V[nb.v].n)}</span></div>`:""}
+   <div class="stk e"><span class="n">${left}</span><span class="l">天後閉幕</span></div>`;
+}
+
+function renderDays(){
+  const box=document.getElementById("days");
+  let first=addD(sel,-3); if(first<START)first=START;
+  const base=TODAY<START?START:TODAY; if(first>base&&diff(base,sel)<21)first=base;
+  box.innerHTML="";
+  for(let i=0;i<28;i++){
+    const s=addD(first,i); if(s>END)break;
+    const ev=dayEvents(s), b=document.createElement("button");
+    const pk=ev.some(e=>BIG(e.k));
+    b.className="day"+(s===TODAY?" isToday":"")+(pk?" hasPk":(ev.length?" has":""));
+    b.setAttribute("aria-pressed",s===sel);
+    b.setAttribute("aria-label",`${md(s)} 星期${wd(s)}，${ev.length} 場活動`);
+    b.innerHTML=`<span class="w">${wd(s)}</span><span class="d">${md(s)}</span><sub>${ev.length}</sub>`;
+    b.onclick=()=>{sel=s;view="day";venueSel=null;renderAll()};
+    box.appendChild(b);
+  }
+  document.getElementById("datePick").value=sel;
+  const cur=box.querySelector('[aria-pressed="true"]'); if(cur)cur.scrollIntoView({block:"nearest",inline:"center"});
+}
+document.getElementById("datePick").addEventListener("change",e=>{if(e.target.value){sel=e.target.value;view="day";venueSel=null;renderAll()}});
+
+// ---------- map ----------
+const W=1300,H=1180,LO=120.1925,HI=120.2245,LA1=23.0055,LA0=22.9790;
+const px=lng=>Math.min(W-40,Math.max(40,(lng-LO)/(HI-LO)*W));
+const py=lat=>Math.min(H-40,Math.max(40,(LA1-lat)/(LA1-LA0)*H));
+const P=(lat,lng)=>[px(lng),py(lat)];
+function road(pts,w,col,name,lx,ly,rot){
+  const d=pts.map((p,i)=>(i?"L":"M")+P(p[0],p[1]).join(",")).join(" ");
+  return `<path d="${d}" fill="none" stroke="#111" stroke-width="${w+5}" stroke-linecap="square"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="square"/><path d="${d}" fill="none" stroke="var(${col})" stroke-width="3.5" stroke-dasharray="11 8" stroke-linecap="round"/>`+
+   (name?`<text x="${lx}" y="${ly}" transform="rotate(${rot||0} ${lx} ${ly})" font-size="20" fill="var(${col})" stroke="#111" stroke-width=".6" font-family="var(--pixel)">${name}</text>`:"");
+}
+function renderMapBase(){
+  const R=P(22.9925,120.2051), ST=P(22.9971,120.2127), PK=P(23.0012,120.2098);
+  let s=`<defs><pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#D8D8D0" stroke-width="2"/></pattern></defs>`;
+  s+=`<rect width="${W}" height="${H}" fill="#FFFFFF"/><rect width="${W}" height="${H}" fill="url(#g)"/>`;
+  const cols=["--pink","--lime","--yellow","--blue","--red","--cyan"];
+  for(let i=0;i<28;i++){const x=Math.floor(rnd()*(W/50))*50,y=Math.floor(rnd()*24)*50;s+=`<rect x="${x}" y="${y}" width="50" height="50" fill="var(${cols[i%cols.length]})" opacity=".32"/>`}
+  s+=`<path d="M${PK[0]-130},${PK[1]} q20,-90 130,-86 q120,6 120,80 q-10,84 -130,84 q-110,-4 -120,-78z" fill="var(--lime)" stroke="#111" stroke-width="3"/>`;
+  s+=`<text x="${PK[0]-56}" y="${PK[1]-40}" font-size="22" font-family="var(--pixel)" fill="#111">臺南公園 ✿</text>`;
+  s+=road([[22.9975,120.1925],[22.9975,120.2245]],16,"--blue","民族路",60,py(22.9975)-14);
+  s+=road([[22.9893,120.1925],[22.9893,120.2245]],18,"--red","府前路",60,py(22.9893)+34);
+  s+=road([[23.0055,120.1985],[22.9790,120.1985]],18,"--violet","西門路",px(120.1985)+16,92,90);
+  s+=road([[22.9925,120.2051],[22.9971,120.2127]],18,"--pink","中山路",px(120.2085)+8,py(22.9950)-16,-50);
+  s+=road([[22.9925,120.2051],[22.9915,120.1925]],16,"--lime","民生路",px(120.1935),py(22.9917)+32,4);
+  s+=road([[22.9925,120.2051],[22.9842,120.2028]],16,"--cyan","南門路",px(120.2027)-78,py(22.9850),-75);
+  s+=road([[22.9925,120.2051],[22.9830,120.2125]],14,"--yellow","開山路",px(120.2108)+12,py(22.9845)-10,-38);
+  s+=road([[22.9925,120.2051],[23.0055,120.2083]],16,"--red","公園路",px(120.2072)+16,py(23.0035),-80);
+  s+=road([[23.0055,120.2190],[22.9790,120.2190]],16,"--blue","長榮路",px(120.2190)+16,py(22.9850),90);
+  s+=road([[22.9935,120.2045],[22.9932,120.1925]],12,"--pink","中正路",px(120.1940),py(22.9933)-14,0);
+  s+=`<circle cx="${R[0]}" cy="${R[1]}" r="50" fill="var(--lime)" stroke="#111" stroke-width="4"/><circle cx="${R[0]}" cy="${R[1]}" r="30" fill="none" stroke="var(--pink)" stroke-width="7" stroke-dasharray="4 5"/>`;
+  s+=`<g transform="translate(${ST[0]-56} ${ST[1]-22})"><rect width="112" height="44" fill="#FFFFFF" stroke="#111" stroke-width="3"/><rect x="0" y="0" width="112" height="10" fill="var(--pink)" stroke="#111" stroke-width="3"/><text x="56" y="36" text-anchor="middle" font-size="19" font-family="var(--pixel)" fill="#111">臺南車站</text></g>`;
+  s+=`<g transform="translate(${W-120} ${H-120})"><rect width="88" height="88" fill="var(--yellow)" stroke="#111" stroke-width="3"/><text x="44" y="56" text-anchor="middle" font-size="40" font-weight="900" font-family="var(--display)" fill="#111">北</text><text x="44" y="22" text-anchor="middle" font-size="16" font-weight="700" font-family="var(--digit)" fill="#111">▲ N</text></g>`;
+  s+=`<g id="pins"></g>`;
+  document.getElementById("map").innerHTML=s;
+}
+
+// ---------- extra info from the official talk page, plus series (系列活動) ----------
+const VNUM=["tam","tnam","park","lit","lib","yeh","conf","aiguo","court","chenghuang","bbart","quanmei","tamplus","san","abs","fudu","hayashi","guandi","youai","dehong","taiping","tiantan","wending","caoji","zhen","shanqian","hippo","corner","ganle","mula","zhuxi","proto"];
+VNUM.forEach((k,i)=>V[k].no=String(i+1).padStart(2,"0"));
+E.push({d:"2027-01-17",t:"14:00-17:00",n:"「環．境迴圈」講座 - 1",k:"講座",v:"tam",p:"1F 中央廊道及中庭花園",f:"免費",r:1,id:"x_env1",note:"官網講座頁新增的場次，主頁還沒列出，出發前再確認"});
+const INFO=[
+ ["環境藝術講座",{s:"陳宣誠、黃婉雯"}],
+ ["噍吧哖事件城市劇場〉播映會",{x:"首映劇場成果影片，之後有座談與演員分享。"}],
+ ["空間藝術講座",{s:"黃姍姍"}],
+ ["都市藝術講座",{s:"李清志"}],
+ ["駐地藝術家計畫論壇",{s:"片岡真實主講；許家維、梁慧圭、李明維、島袋道浩對談，最後圓桌討論",x:"談 2028 雙年展的駐地藝術家計畫。購票資訊詳見官網。"}],
+ ["小轉角的修復之旅",{x:"公視《藝術很有事》小轉角修復紀錄片首映與座談。"}],
+ ["建築藝術講座",{s:"簡學義、劉國滄"}],
+ ["閱讀建築",{s:"顏茂倉老師",x:"建築類型系列課程。"}],
+ ["「環．境迴圈」講座",{x:"從建築、城市與藝術的交會，談藤本壯介的木構環狀裝置《The Loop》。"}],
+ ["建築創作講座",{s:"翁廷楷、許棕宣"}],
+ ["張玉璜對談",{s:"張玉璜",x:"雙年展閉幕日的回顧與展望對談。"}],
+ ["遊行",{x:"民俗舞龍與華蓋花車遊行，從河樂廣場出發。"}],
+ ["光圈◎市集",{x:"用技藝和食物交換的夜間市集。"}],
+ ["夏天默默做的幾件事",{x:"親子文學劇場，改編楊富閔的文本。"}],
+ ["SUGATA",{x:"舞蹈劇場，一晚兩場次。"}],
+ ["木構住宅建築導覽",{x:"走進原型一號宅，看木構住宅怎麼蓋。"}],
+ ["百虎尋福",{x:"走讀老師帶路，沿著路線認識府城虎爺信仰。"}],
+ ["南埕衖事",{x:"夜間建築歷史人文走讀，一路走到藤本壯介的《The Loop》。"}],
+ ["一座圓環",{x:"夜間建築歷史人文走讀，一路走到藤本壯介的《The Loop》。"}],
+ ["臺南與世界交會的時刻",{x:"從看西街教會出發的城市走讀。"}],
+ ["神與城之間",{x:"用當代音樂回應臺南的信仰與歲時。"}],
+ ["街拍記",{x:"記錄臺南鐵路地下化施工中的城市風景。"}],
+ ["這什麼鳥生活",{x:"以北門的鳥為題的書寫討論會。"}],
+ ["哪根蔥",{x:"翻模製作紅蔥頭盆栽。"}],
+ ["七條通新聞社",{x:"民眾一起參與的開放編輯工作室。"}],
+ ["魔法屋",{x:"故事徵集計畫的成果發表，入選故事現場演出。"}],
+ ["家的餐桌",{x:"逛水仙宮市場，再一起煮、一起吃。"}],
+ ["越南移民花園派對",{x:"越南社群的共食與表演交流。"}],
+ ["收蔥頭",{x:"到北門的田裡體驗紅蔥頭採收。"}],
+ ["華之和音",{s:"黃裕元",x:"黑膠與數位聲音的演繹與探討。"}],
+ ["唱盤上的府城記憶",{x:"用黑膠唱片講府城的聲音記憶。"}],
+ ["黃裕元老師",{s:"黃裕元"}],
+ ["電氣神將",{x:"府城魔幻夜，電氣神將出巡。"}],
+ ["夜間速寫",{x:"在老屋現場速寫。"}],
+ ["建築水彩繪畫課",{x:"建築水彩繪畫課程。"}]
+];
+E.forEach(e=>{
+  INFO.forEach(([key,o])=>{if(e.n.includes(key))Object.assign(e,{s:e.s||o.s,x:e.x||o.x})});
+  if(e.p==="跨域展演廳")e.v="tnam";
+  if(e.n==="「環．境迴圈」講座"){e.n="「環．境迴圈」講座 - 2";e.v="tam";e.p="1F 中央廊道及中庭花園";e.f="入館門票不另行收費";e.note="官網兩頁寫法不同（另一頁寫國立臺灣文學館、預計收費），出發前再確認"}
+  const n=e.n;
+  e.g = /論壇/.test(n)?"國際論壇"
+    : /百虎/.test(n)?"迴圈．遶境｜百虎計畫"
+    : /聲音計|文鼎留聲博物館 x|唱盤上|電氣神將/.test(n)?"聲音計畫"
+    : e.p==="跨域展演廳"?"文學劇場"
+    : e.k==="放映"?"影像計畫"
+    : /魔法屋|日常風景採集|紅蔥頭農夫/.test(n)?"公眾徵集計畫"
+    : e.k==="講座"?"講座"
+    : (e.k==="走讀"||e.k==="導覽")?"城市藝術走讀導覽"
+    : e.k==="工作坊"?"社群工作坊"
+    : /遊行|市集|祈禱|派對|入神/.test(n)?"慶典"
+    : e.k==="展覽"?"展覽":"其他";
+});
+const WORKS={"tam": [["野原之森", "吳書原", "01-EC-02"], ["祖靈NO.5", "安力．給怒", "01-EC-04-01"], ["祖靈NO.1", "安力．給怒", "01-EC-04-02"], ["林中殘影", "安力．給怒", "01-EC-04-03"], ["時。空。廻。旋", "梅志雄", "01-EC-05"], ["寄生寓", "方偉文", "01-GC-01"], ["集結之前的一百種相遇", "陳毅哲", "01-GC-02-01"], ["臺灣藝術空間訪查計畫", "陳毅哲", "01-GC-02-02"], ["十八巷五號", "陳毅哲", "01-GC-02-03"], ["臺灣藝術空間地圖", "陳毅哲", "01-GC-02-04"], ["土地公庇佑圈", "陳毅哲", "01-GC-02-05"], ["十年樹洞", "陳毅哲", "01-GC-02-06"], ["天臺派對痕跡", "陳毅哲", "01-GC-02-07"], ["穿透與連結：原型藝術文件", "原型藝術", "01-GC-09"], ["雙塔", "方偉文", "01-GC-10-01"], ["雲雲", "方偉文", "01-GC-10-01-02"], ["串串", "方偉文", "01-GC-10-01-03"], ["無題", "王邦榮", "01-GC-10-02"], ["成功開河「安平狂想曲」", "吳孟璋", "01-GC-10-03"], ["About Toward Two Face's", "林鴻文", "01-GC-10-04"], ["竹兮", "唐唐發", "01-GC-10-05"], ["捷徑", "崔廣宇", "01-GC-10-06"], ["想游泳的城市", "張惠蘭", "01-GC-10-07"], ["無題", "許自貴", "01-GC-10-08"], ["王者之城", "曾英棟", "01-GC-10-09"], ["大砲", "陳俊明", "01-GC-10-10"], ["流動", "黃芳琪", "01-GC-10-11"], ["諾亞方舟", "潘大謙", "01-GC-10-12"], ["象域傳奇", "盧明德", "01-GC-10-13"], ["記憶反射", "廖烜榛 & 黃奕捷", "01-HC-01"], ["《沙之書》", "郭俞平", "01-HC-02"], ["這沒有，那裡有", "楊淯緹", "01-HC-03"], ["台南市湯德章紀念公園（民生綠園）", "許武勇", "01-LC-01"], ["寶美樓", "郭柏川", "01-LC-02"], ["民生綠園", "張炳堂", "01-LC-03"], ["逗熱鬧", "郭博州", "01-LC-04"], ["植物時間", "李若玫", "01-LC-05-01"], ["客廳裡的葉蔭", "李若玫", "01-LC-05-02"], ["快世界．慢飛翔", "陳妍伊 & 黃逸民", "01-LC-06"], ["空行母", "才仁．夏爾帕", "01-LC-07-01"], ["空行母", "才仁．夏爾帕", "01-LC-07-02"], ["我們在此洪流中站成一棵樹", "吳耿禎", "01-LC-08-01"], ["篝火—布編織—01", "吳耿禎", "01-LC-08-02"], ["篝火—布編織—02", "吳耿禎", "01-LC-08-03"], ["篝火—布編織—03", "吳耿禎", "01-LC-08-04"], ["噴水池", "楊季涓", "01-LC-09"], ["繞", "邱國峻", "01-LC-10-01"], ["「神遊仙境」：仙境夢遊之悟智樂園01", "邱國峻", "01-LC-10-02"], ["「神遊仙境」：仙境夢遊之悟智樂園02", "邱國峻", "01-LC-10-03"], ["「神遊仙境」：仙境夢遊之新化廢墟03", "邱國峻", "01-LC-10-04"], ["「神遊仙境」：重生之境—淨01", "邱國峻", "01-LC-10-05"], ["合境平安—風入松", "張維元", "01-LC-11-01"], ["媽祖遶境—富貴平安圖", "張維元", "01-LC-11-02"], ["合境平安 I", "張維元", "01-LC-11-03"], ["無題，想像的家園", "夏本度．德", "01-LC-12-01"], ["利桑吉、杜魯蘇·約賓與他們的兒子，在楠達法的森林裡無盡等待，想像的家園", "夏本度．德", "01-LC-12-02"], ["兒童探索神話森林，想像的家園", "夏本度．德", "01-LC-12-03"], ["無題，想像的家園", "夏本度．德", "01-LC-12-04"], ["恩瓦利德與傳送門，想像的家園", "夏本度．德", "01-LC-12-05"], ["無題-I，想像的家園", "夏本度．德", "01-LC-12-06"], ["薩尤巴·約賓與他的天鵝，想像的家園", "夏本度．德", "01-LC-12-07"], ["無題，想像的家園", "夏本度．德", "01-LC-12-08"], ["無題，想像的家園", "夏本度．德", "01-LC-12-09"], ["無題，想像的家園", "夏本度．德", "01-LC-12-10"], ["無題，想像的家園", "夏本度．德", "01-LC-12-11"], ["無題-IV，想像的家園", "夏本度．德", "01-LC-12-12"], ["無題，想像的家園", "夏本度．德", "01-LC-12-13"], ["無題，想像的家園", "夏本度．德", "01-LC-12-14"], ["最後的呼喚，想像的家園", "夏本度．德", "01-LC-12-15"], ["印象/凝視：環臺南動圈寫生行動", "臺南社區大學", "01-LC-13"], ["CONCRETE REFLECTIONS / TAINAN CITY", "彼得．巴蘭", "01-LC-14-01"], ["CONCRETE REFLECTIONS: TAINAN", "彼得．巴蘭", "01-LC-14-02"], ["無形共同體的迴響", "阮英俊", "01-MC-01"], ["海之老榕樹，西拉雅之樹", "杉原信幸 & 中村綾花", "01-MC-02"], ["見證的顯現", "拉赫瑪德・阿凡迪", "01-MC-03"], ["未全然消逝，未全然完成", "卓俞翔", "01-MC-04"], ["勞動的精神：織女", "郭晟邦", "01-MC-05"], ["Puna生命的源頭", "拉黑子．達立夫", "01-RC-01-01"], ["Pinokayan回家的地方", "拉黑子．達立夫", "01-RC-01-02"], ["Kaliyliyawan五顏六色", "拉黑子．達立夫", "01-RC-01-03"], ["Tomireng i ongcoy a futing 島上魚人系列", "拉黑子．達立夫", "01-RC-01-04"], ["阿拉克妮之後（源自希臘神話）", "艾瑪・巴斯韋爾", "01-RC-02-01"], ["諸神與晚期資本主義", "艾瑪・巴斯韋爾", "01-RC-02-02"], ["發芽", "武玉玲", "01-RC-03"], ["未見的追憶", "佐佐木類", "01-RC-04"], ["往昔之山", "小林萬里子", "01-RC-05"], ["袋狸（古瑪吉族神話中的動物之一）", "瓦納帕蒂．尤努平古", "01-RC-06-01"], ["古瑪吉族之火系列", "瓦納帕蒂．尤努平古", "01-RC-06-02"], ["Gurtha（火）", "瓦納帕蒂．尤努平古", "01-RC-06-04"], ["想像中的秘密", "楊明迭", "01-RC-07"]], "tnam": [["立於土地", "石川欽一郎、鹽月桃甫、吉田初三郎", "02-VC-01"], ["本於人民", "小林永濯、宜洲、石川寅治", "02-VC-02"], ["用於功能", "和田三造、塚本閤治、多田北烏", "02-VC-03"], ["美於形式", "中村不折、矢崎千代二、石川寅治", "02-VC-04"], ["成於文化", "立石鐵臣、西川滿、宮田彌太郎", "02-VC-05"]], "park": [["迴圈 / 打開的環", "藤本壯介", "03-EC-01"]], "lit": [["警察漫畫", "許丙丁", "04-HC-06"], ["葉石濤於書桌前獨照（正面）", "林柏樑", "04-HC-07"], ["轉進論 14AL1030 1034", "梁任宏", "04-RC-08"]], "lib": [["NaNaNews－七條通新聞社", "小事報團隊", "05-GC-03"]], "yeh": [["黑秀美－大女纖維共創計畫", "大女Style聚落", "06-GC-06"]], "conf": [["迴圈演替的虛與實", "耕品景觀設計", "07-LC-15"]], "aiguo": [["一個關於紅蔥頭的鳥計畫", "郝渂心 & 蔡蕥竹 & 迴聲社造", "08-HC-05"]], "court": [["遊街－噍吧哖事件城市劇場", "吳語涵 & 沈肱泓", "09-HC-04"]], "chenghuang": [["風荷蓮葉一央池", "太認真（郭柏俞、佘文瑛）", "10-GC-05"], ["收驚鎮魂器之范謝你來了", "蔡濰任", "10-TC-07-12"], ["府城香火", "蔡濰任", "10-TC-07-13"]], "bbart": [["新生態藝術環境", "新生態藝術環境", "11-GC-11"]], "quanmei": [["廣場", "咖容琳娜．布瑞秋拉", "12-GC-04"], ["組裝獸神 3", "黃雉原", "12-TC-05-03"]], "tamplus": [["魔法屋正在等待一個故事｜故事徵集計畫", "約書亞．沙發兒", "13-GC-07"], ["山葉", "艾婕音", "13-GC-08-01"], ["六龜", "艾婕音", "13-GC-08-02"]], "san": [["黎明之聲", "小林萬里子", "14-RC-05"]], "abs": [["變動之流・沉潛的記憶", "拉赫瑪德・阿凡迪", "15-MC-03"], ["未全然消逝，未全然完成", "卓俞翔", "15-MC-04"]], "fudu": [["變形之環", "方瑋", "16-EC-03"], ["迴與回", "簡學義", "16-EC-06"], ["TSURU / 鶴—水之覺醒", "簡琿瑛", "16-EC-07-01"]], "hayashi": [["福運成虎", "謝美鈴", "17-TC-06-01"], ["百味成虎", "謝美鈴", "17-TC-06-02"], ["巷陌成虎", "謝美鈴", "17-TC-06-03"], ["百業成虎", "謝美鈴", "17-TC-06-04"], ["信仰成虎", "謝美鈴", "17-TC-06-05"]], "guandi": [["組裝獸神 1", "黃雉原", "18-TC-05-01"], ["組裝獸神 2", "黃雉原", "18-TC-05-02"]], "youai": [["黑秀美－大女纖維共創計畫", "大女Style聚落", "06-GC-06"], ["一境一鏡・南廠「聚虎」", "陳立凡", "19-TC-02-01"], ["一境一鏡・南廠「百合」", "陳立凡", "19-TC-02-02"], ["一境一鏡・南廠「合十」", "陳立凡", "19-TC-02-03"]], "tiantan": [["虎爺放風中（組件）", "陳盈如", "22-TC-01-01"], ["虎爺放風中（組件）", "陳盈如", "22-TC-01-02"]], "wending": [["收驚鎮魂器之虎哩平安大漢", "蔡濰任", "23-TC-07-01"], ["城隍鎮虎｜三官廟", "蔡濰任", "23-TC-07-02"], ["城隍鎮虎｜重慶寺", "蔡濰任", "23-TC-07-03"], ["城隍鎮虎｜臺灣府城隍廟", "蔡濰任", "23-TC-07-04"], ["城隍鎮虎｜東嶽殿", "蔡濰任", "23-TC-07-05"], ["城隍鎮虎｜厲王壇", "蔡濰任", "23-TC-07-06"], ["城隍鎮虎｜辜婦媽廟", "蔡濰任", "23-TC-07-07"], ["城隍鎮虎｜保西宮", "蔡濰任", "23-TC-07-08"], ["城隍鎮虎｜慈蔭亭", "蔡濰任", "23-TC-07-09"], ["城隍鎮虎｜開山宮", "蔡濰任", "23-TC-07-10"], ["城隍鎮虎｜沙陶宮", "蔡濰任", "23-TC-07-11"]], "caoji": [["電氣石虎童「虤虤」", "李育昇", "24-TC-04"]], "zhen": [["水波的紋理：消波塊與浮球", "廖昭豪", "25-SAC-01-01"], ["棲身的土壤", "劉靜怡", "25-SAC-01-02"], ["流光樹：邊界", "辛綺", "25-SAC-01-03"], ["摸摸草：集體震盪", "陳俊宇", "25-SAC-01-04"]], "shanqian": [["臺南虎爺", "王傑", "26-TC-03-01"], ["紅色虎爺", "王傑", "26-TC-03-02"], ["灰藍色虎爺", "王傑", "26-TC-03-03"], ["淺藍色的虎爺", "王傑", "26-TC-03-04"], ["紅鼻子虎爺", "王傑", "26-TC-03-05"], ["隱約的虎爺", "王傑", "26-TC-03-06"]], "mula": [["踅｜PURSUIT", "彼得．巴蘭", "30-SAC-02-01"]]};
+
+// ---------- corrections after re-checking the official events page (2026-11-27) ----------
+V.thauke={n:"Thau Ke 頭家",lat:22.9958,lng:120.1972,a:"中西區海安路二段30巷10號",h:"依展覽"};
+const FIX=[
+ ["夜間速寫",{s:"Art with Artemis"}],["建築水彩繪畫課",{s:"Art with Artemis"}],["年曆裝幀",{s:"Art with Artemis"}],["圓形裝幀",{s:"Art with Artemis"}],["羊年年畫",{s:"Art with Artemis"}],
+ ["超展開遊行",{s:"臺南大學民俗隊（舞龍）、林百貨",x:"舞龍與林百貨摩登大遊行，從中正路河樂廣場出發。",og:"慶典"}],
+ ["光圈",{og:"慶典"}],["夏天默默做的幾件事",{s:"呂名堯（導演、改編）；楊富閔（授權文本）",og:"文學劇場"}],
+ ["駐地藝術家計畫論壇",{og:"國際論壇"}],
+ ["南埕衖事",{s:"南埕衖事說書人",og:"城市藝術走讀導覽"}],["一座圓環",{s:"南埕衖事說書人",og:"城市藝術走讀導覽"}],
+ ["日常風景採集計畫》第一季",{s:"小轉角 ArtDe Corner"}],["日常風景採集計劃",{x:"臺南開山社區的底片攝影與手寫文字展，採預約制。"}],
+ ["纖維藝術工作坊",{s:"武玉玲（Aluaiy Kaumakan）"}],
+ ["SUGATA",{s:"雞屎藤舞蹈劇場",og:"文學劇場"}],
+ ["無言的山丘",{x:"國家影視聽中心修復老片放映。",og:"影像計畫"}],["回來安平港",{x:"國家影視聽中心修復老片放映。",og:"影像計畫"}],["三鳳震武林",{x:"國家影視聽中心修復老片放映。",og:"影像計畫"}],
+ ["耶誕親子市集",{s:"小轉角 ArtDe Corner"}],
+ ["這什麼鳥生活",{x:"以北門的鳥與關水文化為題，農人、記者、鳥類研究者一起書寫討論。",og:"社群工作坊"}],
+ ["哪根蔥",{og:"社群工作坊"}],
+ ["神與城之間",{s:"李世揚、曾伯豪（策劃：尼可樂表演藝術）",x:"當代即興音樂回應臺南的信仰與歲時。",og:"聲音計畫"}],
+ ["街拍記 2026——",{x:"以臺南鐵路地下化為起點的城市影像展。"}],
+ ["藥虎虎路線",{s:"林荃荃（走讀老師）、謝美鈴（藝術家）",x:"藥虎虎路線：從良皇宮走到林百貨。",og:"迴圈．遶境｜百虎計畫"}],
+ ["城隍虎路線",{s:"林荃荃（走讀老師）、蔡濰任（藝術家）",x:"城隍虎路線：從沙淘宮走到文鼎留聲博物館。",og:"迴圈．遶境｜百虎計畫"}],
+ ["南廠虎路線",{s:"林荃荃（走讀老師）、陳立凡（藝術家）",x:"南廠虎路線：從保安宮走到友愛街旅館。",og:"迴圈．遶境｜百虎計畫"}],
+ ["開山虎路線",{s:"林荃荃（走讀老師）、李育昇（藝術家）",x:"開山虎路線：從永華宮走到艸祭。",og:"迴圈．遶境｜百虎計畫"}],
+ ["五條港虎路線",{s:"林荃荃（走讀老師）、王傑（藝術家）",x:"五條港虎路線：從集福宮走到山前世界。",og:"迴圈．遶境｜百虎計畫"}],
+ ["竹編桌燈",{s:"山傑號竹工"}],["黏人的土地",{s:"山傑號竹工",x:"米食餐會。"}],
+ ["家的樣子",{s:"小轉角 ArtDe Corner"}],["家的餐桌",{s:"小滿食堂 x Oi Griddlecakes x 小轉角"}],
+ ["1626",{og:"聲音計畫"}],["魔法屋",{s:"約書亞．沙發兒（Joshua Sofaer）",og:"公眾徵集計畫"}],
+ ["電氣神將」出巡",{s:"李育昇",x:"電氣神將出巡踩街，和百年廟宇一起演出。",og:"聲音計畫"}],["普濟燈會點燈",{s:"李育昇",og:"聲音計畫"}],
+ ["華之和音",{s:"華之和音、黃裕元副研究員",og:"聲音計畫"}],["唱盤上的府城記憶",{s:"文鼎留聲博物館",og:"聲音計畫"}],["文鼎留聲博物館 x 黃裕元",{og:"聲音計畫"}],
+ ["越南移民花園派對",{s:"阮英俊",x:"和越南社群一起表演、共食與對談。",og:"慶典"}],
+ ["「環．境迴圈」講座",{og:"講座"}],["城市祈禱",{x:"在藤本壯介的木構之環裡，一起為城市祈禱與祝福。",og:"其他"}],
+ ["噍吧哖事件城市劇場〉播映會",{og:"其他"}],
+ ["日常與麵包",{s:"Yu Sora",x:"以刺繡與平面作品重看「日常」。"}],["能量風景",{s:"曾英棟"}],
+ ["表千家茶人器物展",{x:"表千家茶人的陶藝、書法、花道與植物作品。"}],
+ ["遇見小花",{x:"在東門圓環周邊玩的實境解謎遊戲。"}],["建築的無限可能",{x:"以木構材料談環境迴圈的建築展，採預約制。"}],
+ ["收蔥頭",{x:"到北門的田裡採收紅蔥頭，體驗農村勞動。"}]
+];
+E.forEach(e=>{
+  FIX.forEach(([key,o])=>{if(e.n.includes(key)){if(o.s)e.s=o.s;if(o.x)e.x=o.x;if(o.og){e.g=o.og;e.og=1}}});
+});
+const STRANDS=["全部","國際論壇","講座","城市藝術走讀導覽","社群工作坊","公眾徵集計畫","迴圈．遶境｜百虎計畫","慶典","文學劇場","影像計畫","聲音計畫","其他"];
+const paid=e=>/\$|收費|售票|購票|低消|1,200/.test(e.f||"")&&!/不另/.test(e.f||"");
+const free=e=>/免費|不另收費|不另行收費|門票即可/.test(e.f||"");
+
+let view="day", strand="全部", fReg=false, fPaid=false;
+function match(e){
+  if(strand!=="全部"&&e.g!==strand)return false;
+  if(fReg&&!e.r)return false;
+  if(fPaid&&!paid(e))return false;
+  return true;
+}
+function rangeDays(){
+  if(view==="day")return [sel,sel];
+  if(view==="week")return [sel,addD(sel,6)];
+  return [TODAY<START?START:TODAY,END];
+}
+function visEvents(){
+  if(view==="rec")return recList().map(r=>r.e).filter(match).sort((x,y)=>x.d.localeCompare(y.d)||(x.t||"").localeCompare(y.t||""));
+  const [a,b]=rangeDays();
+  return E.filter(e=>!e.e&&e.d>=a&&e.d<=b&&match(e)).sort((x,y)=>x.d.localeCompare(y.d)||(x.t||"").localeCompare(y.t||""));
+}
+
+// ---------- map pins (glow follows the current view and filters) ----------
+function starD(cx,cy,R,r){let d="";for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r:R;d+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+","+(cy+rr*Math.sin(a)).toFixed(1)}return d+"Z"}
+function renderPins(){
+  const ev=visEvents(), g=document.getElementById("pins"), cnt={}, pk={};
+  ev.forEach(e=>{cnt[e.v]=(cnt[e.v]||0)+1;if(BIG(e.k))pk[e.v]=1});
+  const keys=Object.keys(V).filter(k=>!V[k].off).sort((a,b)=>(cnt[a]?1:0)-(cnt[b]?1:0));
+  let s="";
+  keys.forEach(k=>{
+    const v=V[k],[x,y]=P(v.lat,v.lng),on=!!cnt[k],r=on?20:11;
+    const tw=(v.n.length+(v.no?1.6:0))*18+14; let tx=x>W-220?x-r-8-tw:x+r+8, ty=y; 
+    const hc=pk[k]?"var(--pink)":"var(--yellow)";
+    s+=`<g class="pinG${on?" on":""}${pk[k]?" pk":""}${venueSel===k?" sel":""}${v.far||k==="proto"?" edgeV":""}" data-v="${k}" tabindex="0" role="button" aria-label="${v.n}${on?"，"+cnt[k]+" 場活動":""}">
+      ${on?`<circle class="halo" cx="${x}" cy="${y}" r="38" fill="none" stroke="${hc}" stroke-width="8" stroke-dasharray="6 6"/><rect class="halo2" x="${x-28}" y="${y-28}" width="56" height="56" fill="${hc}" opacity=".45" stroke="#111" stroke-width="2"/>`:""}
+      <circle class="dot" cx="${x}" cy="${y}" r="${r}"/>
+      ${on?`<text class="cnt" x="${x}" y="${y+7}" text-anchor="middle" fill="${pk[k]?"#fff":"#111"}">${cnt[k]}</text>`:""}
+      <rect class="lblbg" x="${tx}" y="${ty-15}" width="${tw}" height="30" fill="#111"/>
+      <text class="lbl" x="${tx+7}" y="${ty+7}" fill="${on?hc:"#fff"}">${v.no?v.no+" ":""}${v.n}</text>
+      ${v.far?`<text x="14" y="${y-28}" text-anchor="start" font-size="18" font-family="var(--pixel)" fill="#111" style="pointer-events:none">${v.far}</text>`:""}
+    </g>`;
+  });
+  g.innerHTML=spotsSvg()+s+ckSvg();
+  g.querySelectorAll(".spot").forEach(n=>{const f=()=>{const p=SPOTS[+n.dataset.i];const a=document.createElement("a");a.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.n+" "+p.a);a.target="_blank";a.rel="noopener";a.click()};n.addEventListener("click",f);n.addEventListener("keydown",e=>{if(e.key==="Enter")f()})});
+  g.querySelectorAll(".pinG").forEach(n=>{
+    const f=()=>{const k=n.dataset.v;venueSel=venueSel===k?null:k;syncVenueSelect();renderPins();renderList()};
+    n.addEventListener("click",f);
+    n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}});
+  });
+  document.getElementById("mapTitle").textContent=`府城地圖・${viewLabel()}`;
+  const lit=Object.keys(cnt).length;
+  document.getElementById("pinCount").textContent=lit?`${lit} 處發光中`:"沒有發光";
+}
+function viewLabel(){
+  if(view==="rec")return "推薦給你";
+  const d=sel===TODAY?"今天":md(sel)+"("+wd(sel)+")";
+  if(view==="day")return d;
+  if(view==="week")return `${md(sel)}起 7 天`;
+  return "即將登場（全部）";
+}
+
+// ---------- controls, modelled on the official 節目與活動 page ----------
+function renderControls(){
+  const vs=[["day","單日"],["today","今天"],["week","本週"],["all","即將登場"],["rec","★ 推薦"]];
+  const V1=document.getElementById("views");
+  V1.innerHTML=vs.map(([k,l])=>`<button class="fbtn" data-k="${k}" aria-pressed="${k==="today"?(view==="day"&&sel===TODAY):(k===view&&!(k==="day"&&sel===TODAY))}">${l}</button>`).join("");
+  V1.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k;
+    if(k==="today"){view="day";sel=TODAY<START?START:TODAY}
+    else if(k==="week"){view="week";sel=TODAY<START?START:TODAY}
+    else view=k;
+    renderAll();
+  });
+  const months=[["2026-11","11月"],["2026-12","12月"],["2027-01","1月"],["2027-02","2月"],["2027-03","3月"]];
+  const M=document.getElementById("months");
+  M.innerHTML=months.map(([k,l])=>`<button class="fbtn mo" data-m="${k}">${l}</button>`).join("");
+  M.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    view="all";renderAll();
+    const t=document.getElementById("m-"+b.dataset.m); if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  const S=document.getElementById("strands");
+  S.innerHTML=STRANDS.map(k=>`<button class="fbtn sm" aria-pressed="${k===strand}">${k}</button>`).join("");
+  S.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{strand=STRANDS[i];renderControls();renderPins();renderList()});
+}
+function buildVenueSelect(){
+  const s=document.getElementById("venueSel");
+  const used=[...new Set(E.map(e=>e.v))];
+  const ks=Object.keys(V).filter(k=>V[k].no||used.includes(k)).sort((a,b)=>(V[a].no||"99"+V[a].n).localeCompare(V[b].no||"99"+V[b].n));
+  s.innerHTML=`<option value="">全部地點</option>`+ks.map(k=>`<option value="${k}">${V[k].no?V[k].no+" ":""}${V[k].n}</option>`).join("");
+  s.onchange=()=>{venueSel=s.value||null;renderPins();renderList()};
+  document.getElementById("fReg").onchange=e=>{fReg=e.target.checked;renderPins();renderList()};
+  document.getElementById("fPaid").onchange=e=>{fPaid=e.target.checked;renderPins();renderList()};
+}
+function syncVenueSelect(){document.getElementById("venueSel").value=venueSel||""}
+
+function gcal(e){
+  const m=(e.t||"").match(/\d{1,2}:\d{2}/g)||[];
+  const ds=e.d.replace(/-/g,"");
+  const st=m[0]||"10:00";
+  let en=m.length>1?m[m.length-1]:null;
+  if(!en){const [h,mi]=st.split(":").map(Number);en=String(Math.min(23,h+2)).padStart(2,"0")+":"+String(mi).padStart(2,"0")}
+  const f=x=>x.replace(":","")+"00";
+  const v=V[e.v];
+  const q=new URLSearchParams({action:"TEMPLATE",text:e.n,dates:`${ds}T${f(st)}/${ds}T${f(en)}`,ctz:"Asia/Taipei",location:(v.n+(e.p?" "+e.p:"")+(v.a?"，"+v.a:"")),details:"臺南藝術雙年展・"+(e.g||"")+(e.u?"\n報名："+e.u:"")});
+  return "https://calendar.google.com/calendar/render?"+q.toString();
+}
+function card(e){
+  const v=V[e.v],[ch,bg,fg]=KC[e.k];
+  const fee=e.f||"官網未註明費用";
+  const tm=(e.t||"全天").split(/[-–]/);
+  const vlink=v.no?`<a href="https://tainanbiennial.org/venues#v${v.no}" target="_blank" rel="noopener">${v.no} 場館資訊 ↗</a>`:"";
+  return `<article class="ev${BIG(e.k)?" bigk":""}">
+    <span class="ktile" style="background:var(${bg});color:${fg}" title="${e.k}">${ch}<sub>${e.k.length}</sub></span>
+    <div class="bd">
+      <div class="tm">${esc(tm[0])}${tm[1]?`<small>→ ${esc(tm[1])}</small>`:""}</div>
+      <h3>${esc(e.n)}</h3>
+      <div class="meta"><span class="place" data-v="${e.v}">📍 ${esc(v.n)}${e.p?"・"+esc(e.p):""}</span></div>
+      ${e.s?`<div class="meta">🎤 ${esc(e.s)}</div>`:""}
+      <div class="tags"><span class="tag st" title="${e.og?"官網標示的系列":"官網沒標系列，這是整理時的分類"}">${esc(e.g)}${e.og?"":"＊"}</span>${e.r?'<span class="tag reg">需報名</span>':""}${paid(e)?'<span class="tag paid">需付費</span>':""}${free(e)?'<span class="tag free">免費</span>':""}</div>
+      <details class="det"><summary>詳細資訊</summary><dl>
+        ${e.x?`<dt>介紹</dt><dd>${esc(e.x)}</dd>`:""}
+        ${e.s?`<dt>講者</dt><dd>${esc(e.s)}</dd>`:""}
+        <dt>地點</dt><dd>${esc(v.n)}${e.p?"・"+esc(e.p):""}<br>${esc(v.a||"")} ${vlink}</dd>
+        <dt>費用</dt><dd>${esc(fee)}</dd>
+        <dt>時間</dt><dd>${md(e.d)}(${wd(e.d)}) ${esc(e.t||"")}</dd>
+      </dl></details>
+      ${e.note?`<div class="note">⚠ ${esc(e.note)}</div>`:""}
+      <div class="btns">
+        ${e.u?`<a class="go" href="${e.u}" target="_blank" rel="noopener">前往報名 ↗</a>`:(e.r?'<span class="tag">報名連結官網還沒公布</span>':"")}
+        ${V[e.v].off?"":`<a class="go cal" href="${nav(e.v)}" target="_blank" rel="noopener">導航 ↗</a>`}<a class="go cal" href="${gcal(e)}" target="_blank" rel="noopener">加入 Google 日曆 ↗</a>
+      </div>
+    </div>
+    <div class="act">
+      <button class="star" data-id="${e.id}" aria-pressed="${favs.has(e.id)}" aria-label="收藏">${favs.has(e.id)?"★":"☆"}</button>
+      <button class="stamp" data-id="${e.id}" aria-pressed="${done.has(e.id)}" aria-label="去過了">${done.has(e.id)?"✓":"印"}</button>
+    </div>
+  </article>`;
+}
+function bindCards(root){
+  root.querySelectorAll(".star").forEach(b=>b.onclick=()=>{const id=b.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("tb_favs",[...favs]);renderList();renderFavs()});
+  root.querySelectorAll(".stamp").forEach(b=>b.onclick=()=>{const id=b.dataset.id;done.has(id)?done.delete(id):done.add(id);store.set("tb_done",[...done]);renderList();renderFavs()});
+  root.querySelectorAll(".place").forEach(p=>p.onclick=()=>{const k=p.dataset.v;if(V[k].off)return;venueSel=k;syncVenueSelect();renderPins();renderList();document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"})});
+}
+function renderList(){
+  const L=document.getElementById("list"), vb=document.getElementById("venuebar");
+  let ev=visEvents(); if(venueSel)ev=ev.filter(e=>e.v===venueSel);
+  document.getElementById("listTitle").textContent=`節目與活動・${viewLabel()}（${ev.length} 場）`;
+  if(venueSel){const v=V[venueSel];vb.innerHTML=`<div class="venuebar"><div><b>${v.no?v.no+" ":""}${esc(v.n)}</b><br>${esc(v.a||"")}<br>${esc(v.h||"")}${v.t?"・"+esc(v.t):""}<br><a href="${nav(venueSel)}" target="_blank" rel="noopener">Google 地圖導航 ↗</a>${ckBtn("v:"+venueSel)}${worksHtml(venueSel)}${nearHtml(venueSel)}</div><button class="fbtn" id="clearV">看全部</button></div>`;document.getElementById("clearV").onclick=()=>{venueSel=null;syncVenueSelect();renderPins();renderList()};wireCk(vb)}else vb.innerHTML="";
+  if(ev.length){
+    if(view==="day")L.innerHTML=ev.map(card).join("");
+    else{
+      let h="",lastD="",lastM="";
+      ev.forEach(e=>{
+        const m=e.d.slice(0,7);
+        if(view==="all"&&m!==lastM){h+=`<div class="mhead" id="m-${m}">${Number(m.slice(5))}月 ${m.slice(0,4)}</div>`;lastM=m}
+        if(e.d!==lastD){const dd=dObj(e.d);h+=`<div class="dhead${e.d===TODAY?" today":""}"><span class="dt">${String(dd.getUTCMonth()+1).padStart(2,"0")}.${String(dd.getUTCDate()).padStart(2,"0")}</span><span class="wk">週${wd(e.d)}${e.d===TODAY?"・今天":""}</span></div>`;lastD=e.d}
+        h+=card(e);
+      });
+      L.innerHTML=h;
+    }
+  } else {
+    const nx=E.filter(e=>!e.e&&e.d>rangeDays()[1]&&match(e)&&(!venueSel||e.v===venueSel)).sort((a,b)=>a.d.localeCompare(b.d))[0];
+    L.innerHTML=`<div class="empty"><div class="err"><span>⚠ 這段時間沒有符合條件的活動，可以去看展。</span></div>${nx?`<p>下一場：<b>${md(nx.d)}(${wd(nx.d)}) ${esc(nx.n)}</b></p><button class="fbtn" id="jump">跳過去 ▶</button>`:""}</div>`;
+    const j=document.getElementById("jump"); if(j)j.onclick=()=>{sel=nx.d;view="day";renderAll()};
+  }
+  bindCards(L);
+  const [a,b]=rangeDays();
+  let ex=E.filter(e=>e.e&&e.d<=b&&e.e>=a); if(venueSel)ex=ex.filter(e=>e.v===venueSel);
+  document.getElementById("exhBox").hidden=!ex.length||view==="all";
+  document.getElementById("exhSum").textContent=`＋ 這段時間另有 ${ex.length} 檔衛星展覽開放中（三大館主展天天都有）`;
+  document.getElementById("exhList").innerHTML=ex.map(e=>`<li>${esc(e.n)} — ${esc(V[e.v].n)}，展到 ${md(e.e)}${e.r?"（需預約）":""}</li>`).join("");
+}
+
+function renderRadar(){
+  const from=TODAY<START?START:TODAY, to=addD(from,30);
+  const r=E.filter(e=>!e.e&&e.r&&e.d>=from&&e.d<=to).sort((a,b)=>a.d.localeCompare(b.d));
+  document.getElementById("radar").innerHTML=r.length?r.map(e=>{const dd=diff(TODAY,e.d);return `<div class="row"><span class="dt">${md(e.d)}(${wd(e.d)})</span><span class="t">${e.u?`<a href="${e.u}" target="_blank" rel="noopener">${esc(e.n)}</a>`:esc(e.n)}${dd<=7?`<span class="soon">${dd<=0?"今天":dd+" 天後"}</span>`:""}</span></div>`}).join(""):"<p>接下來 30 天沒有需要報名的活動。</p>";
+}
+function renderFavs(){
+  const f=E.filter(e=>favs.has(e.id)).sort((a,b)=>a.d.localeCompare(b.d));
+  document.getElementById("favs").innerHTML=f.length?f.map(e=>`<div class="row"><span class="dt">${md(e.d)}</span><span class="t">${done.has(e.id)?"✓ ":""}${esc(e.n)}</span></div>`).join(""):"<p>還沒有收藏。先從粉紅色的講座和工作坊挑幾個吧。</p>";
+  const n=E.filter(e=>done.has(e.id)).length;
+  document.getElementById("stamps").innerHTML=n?Array.from({length:n},(_,i)=>`<span class="stampbadge">${i+1}</span>`).join(""):"";
+}
+
+// ---------- recommendation wizard ----------
+const DO=[["動手做",e=>e.k==="工作坊"],["聽講座・論壇",e=>e.k==="講座"],["散步走讀・導覽",e=>e.k==="走讀"||e.k==="導覽"],["看表演・放映",e=>e.k==="表演"||e.k==="放映"],["逛市集・湊熱鬧",e=>e.k==="市集"||e.g==="慶典"]];
+const TOPIC=[["建築・城市",/建築|圓環|城市|Loop|藤本|木構|空間藝術|都市|環境/],["文學・書寫",/文學|書寫|閱讀|故事|裝幀|作家|劇場/],["信仰・民俗",/虎|神|廟|祈禱|酬神|遶境|入神|遊行|舞龍|燈會/],["聲音・音樂",/聲音|黑膠|唱盤|撥弦|音樂|和音/],["食物・農業",/蔥|米|餐|食|市場|麵包|共煮/],["手作・繪畫",/水彩|速寫|手作|年畫|竹編|盆栽|裝幀|纖維/],["影像・電影",/放映|影像|首映|電影|紀錄片/],["歷史・社會",/噍吧哖|歷史|移民|越南|新聞社|修復|鐵路|安平/],["親子同樂",/親子|兒童|耶誕/]];
+const MORE=[["免費優先","free"],["平日晚上","eve"],["週末","wkend"],["不想跑太遠","near"]];
+let pref={do:[],topic:[],more:[]};
+try{const p=JSON.parse(localStorage.getItem("tb_pref")||"null");if(p&&p.do)pref=p}catch(e){}
+const savePref=()=>{try{localStorage.setItem("tb_pref",JSON.stringify(pref))}catch(e){}};
+function scoreOf(e){
+  let sc=0; const why=[];
+  const txt=e.n+" "+(e.x||"")+" "+(e.p||"")+" "+(e.s||"");
+  pref.do.forEach(l=>{const f=DO.find(d=>d[0]===l);if(f&&f[1](e)){sc+=3;why.push(l)}});
+  pref.topic.forEach(l=>{const f=TOPIC.find(d=>d[0]===l);if(f&&f[1].test(txt)){sc+=2;why.push(l)}});
+  if(!sc)return null;
+  const day=dObj(e.d).getUTCDay(), hr=parseInt((e.t||"").slice(0,2))||12, wk=day===0||day===6;
+  if(pref.more.includes("免費優先")){if(free(e)){sc+=1;why.push("免費")}else if(paid(e))sc-=2}
+  if(pref.more.includes("平日晚上")){if(!wk&&hr>=17){sc+=2;why.push("平日晚上")}else sc-=1}
+  if(pref.more.includes("週末")){if(wk){sc+=1;why.push("週末")}else sc-=1}
+  if(pref.more.includes("不想跑太遠")){if(V[e.v].off||V[e.v].far||e.v==="proto")sc-=3;else{sc+=1;why.push("市區")}}
+  if(e.r)why.push("要報名");
+  return sc>0?{e,sc,why}:null;
+}
+function recList(){
+  const from=TODAY<START?START:TODAY;
+  return E.filter(e=>!e.e&&e.d>=from).map(scoreOf).filter(Boolean).sort((a,b)=>b.sc-a.sc||a.e.d.localeCompare(b.e.d));
+}
+function chipRow(id,opts,key,cls){
+  const box=document.getElementById(id);
+  box.innerHTML=opts.map(o=>{const l=o[0];return `<button class="pchip ${cls}" aria-pressed="${pref[key].includes(l)}">${l}</button>`}).join("");
+  box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{const l=opts[i][0];const a=pref[key];a.includes(l)?a.splice(a.indexOf(l),1):a.push(l);savePref();renderRec();if(view==="rec"){renderPins();renderList()}});
+}
+function renderRec(){
+  chipRow("qDo",DO,"do","pk");chipRow("qTopic",TOPIC,"topic","");chipRow("qMore",MORE.map(m=>[m[0]]),"more","yl");
+  pref.more=pref.more.filter(l=>MORE.some(m=>m[0]===l));
+  const list=recList();
+  window.__rec=list;
+  const msg=document.getElementById("recMsg"), box=document.getElementById("recs");
+  if(!pref.do.length&&!pref.topic.length){msg.textContent="先在 Q1 或 Q2 點幾個，下面就會出現推薦。";box.innerHTML="";return}
+  msg.textContent=list.length?`找到 ${list.length} 場合你的活動，分數越高越對味。`:"目前沒有符合的活動，換幾個選項試試。";
+  box.innerHTML=list.slice(0,9).map(({e,sc,why})=>`<div class="rc">
+    <div class="top"><span class="dt">${md(e.d)}</span><span>週${wd(e.d)} ${esc((e.t||"").split(/[-–]/)[0])}</span><span class="sc">${sc}分</span></div>
+    <h3>${esc(e.n)}</h3>
+    <div class="m">📍 ${esc(V[e.v].n)}・${esc(e.f||"官網未註明費用")}</div>
+    <div class="why">${why.map(w=>`<span>${esc(w)}</span>`).join("")}</div>
+    <div class="b"><button class="fbtn sm" data-d="${e.d}">看這天 ▶</button><button class="star" data-id="${e.id}" aria-pressed="${favs.has(e.id)}" aria-label="收藏">${favs.has(e.id)?"★":"☆"}</button>${e.u?`<a class="go" href="${e.u}" target="_blank" rel="noopener">前往報名 ↗</a>`:""}</div>
+  </div>`).join("")+(list.length>9?`<div class="rc"><h3>還有 ${list.length-9} 場</h3><div class="m">按「在地圖上發光」看全部推薦。</div></div>`:"");
+  box.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>{sel=b.dataset.d;view="day";venueSel=null;renderAll();document.querySelector(".main").scrollIntoView({behavior:"smooth"})});
+  box.querySelectorAll(".star").forEach(b=>b.onclick=()=>{const id=b.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);store.set("tb_favs",[...favs]);renderRec();renderList();renderFavs()});
+}
+document.getElementById("recGlow").onclick=()=>{view="rec";venueSel=null;syncVenueSelect();renderAll();document.querySelector(".main").scrollIntoView({behavior:"smooth"})};
+document.getElementById("recReset").onclick=()=>{pref={do:[],topic:[],more:[]};savePref();renderRec();if(view==="rec"){view="day";renderAll()}};
+
+function nav(k){const v=V[k];return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent((v.a&&!/官網|需自行|集合|依/.test(v.a)?v.a.split("；")[0].replace(/^[^：]*：/,""):"")+" "+v.n.replace(/（.*?）/g,""))}
+function worksHtml(k){const w=WORKS[k];if(!w)return "";return `<details class="works"><summary>這裡展出 ${w.length} 件作品</summary><ul>${w.map(([t,a,c])=>`<li><a href="https://tainanbiennial.org/w/${c}" target="_blank" rel="noopener">${esc(t)}</a>　<span>${esc(a)}</span></li>`).join("")}</ul></details>`}
+
+// ---------- food & shops near the venues (curated, verify hours before going) ----------
+const SPOTS=[
+ {n:"阿堂鹹粥",k:"食",a:"中西區西門路一段728號",lat:22.9880,lng:120.1986,x:"虱目魚肚粥，早餐名店，很早收"},
+ {n:"福記肉圓",k:"食",a:"中西區府前路一段215號",lat:22.9891,lng:120.2010,x:"清蒸肉圓，離愛國婦人會館很近"},
+ {n:"莉莉水果店",k:"食",a:"中西區府前路一段199號",lat:22.9892,lng:120.2016,x:"孔廟對面的老冰果室"},
+ {n:"度小月 原始店",k:"食",a:"中西區中正路16號",lat:22.9929,lng:120.2031,x:"擔仔麵，近林百貨"},
+ {n:"阿霞飯店",k:"食",a:"中西區忠義路二段84巷7號",lat:22.9946,lng:120.2024,x:"台菜老店，紅蟳米糕，就在天壇旁"},
+ {n:"再發號肉粽",k:"食",a:"中西區民權路二段71號",lat:22.9942,lng:120.2000,x:"百年肉粽"},
+ {n:"金得春捲",k:"食",a:"中西區國華街三段19號",lat:22.9953,lng:120.1983,x:"春捲，暮拉多元藝術空間旁"},
+ {n:"阿松割包",k:"食",a:"中西區國華街三段181號",lat:22.9978,lng:120.1983,x:"割包、四神湯"},
+ {n:"富盛號碗粿",k:"食",a:"中西區西門路二段333巷8號",lat:22.9973,lng:120.1989,x:"碗粿，永樂市場一帶"},
+ {n:"泰成水果店",k:"食",a:"中西區正興街80號",lat:22.9941,lng:120.1972,x:"西瓜汁、哈密瓜冰"},
+ {n:"蜷尾家甘味處",k:"食",a:"中西區正興街92號",lat:22.9941,lng:120.1969,x:"霜淇淋"},
+ {n:"太陽牌冰品",k:"食",a:"中西區民生路一段41號",lat:22.9921,lng:120.2017,x:"紅豆牛奶冰，近湯德章紀念公園"},
+ {n:"阿村牛肉湯",k:"食",a:"中西區保安路72號",lat:22.9884,lng:120.1983,x:"清晨牛肉湯"},
+ {n:"雙全紅茶",k:"食",a:"中西區中正路131巷2號",lat:22.9930,lng:120.2004,x:"老派紅茶，巷子裡"},
+ {n:"窄門咖啡",k:"店",a:"中西區南門路67號2樓",lat:22.9895,lng:120.2032,x:"孔廟對面，只有 38 公分寬的入口"},
+ {n:"府中街",k:"店",a:"中西區府中街",lat:22.9896,lng:120.2050,x:"孔廟旁的文創小店街"},
+ {n:"正興街",k:"店",a:"中西區正興街",lat:22.9941,lng:120.1975,x:"小店、雜貨、甜點一條街"},
+ {n:"神農街",k:"店",a:"中西區神農街",lat:22.9978,lng:120.1960,x:"老屋小店和酒吧，晚上燈籠很美"},
+ {n:"鶯料理",k:"店",a:"中西區忠義路二段84巷18號",lat:22.9948,lng:120.2026,x:"日治時期料亭遺構，天壇旁"},
+ {n:"福吉雅布丁",k:"店",a:"中西區建業街22-2號",lat:22.9878,lng:120.2063,x:"台南女中旁，可以拿免費的《台南漫步地圖》"}
+];
+let showSpots=true;
+function spotsSvg(){
+  if(!showSpots)return "";
+  return SPOTS.map((p,i)=>{const [x,y]=P(p.lat,p.lng);const c=p.k==="食"?"var(--orange,#FF8A3D)":"var(--cyan)";
+    return `<g class="spot" data-i="${i}" tabindex="0" role="button" aria-label="${p.n}"><rect x="${x-12}" y="${y-12}" width="24" height="24" rx="5" fill="${c}" stroke="#111" stroke-width="2.5" transform="rotate(45 ${x} ${y})"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#111" style="pointer-events:none">${p.k}</text><g class="sl"><rect x="${x+16}" y="${y-14}" width="${p.n.length*17+12}" height="28" fill="#fff" stroke="#111" stroke-width="2"/><text x="${x+22}" y="${y+6}" font-size="16" font-weight="700" fill="#111">${p.n}</text></g></g>`}).join("");
+}
+function distM(a,b){const dy=(a.lat-b.lat)*111000,dx=(a.lng-b.lng)*102000;return Math.round(Math.hypot(dx,dy))}
+function nearHtml(k){const v=V[k];if(!v||v.off)return "";const ns=SPOTS.map(p=>({p,d:distM(p,v)})).filter(o=>o.d<700).sort((a,b)=>a.d-b.d).slice(0,5);if(!ns.length)return "";
+  return `<details class="works" open><summary>附近吃吃逛逛（${ns.length}）</summary><ul>${ns.map(({p,d})=>`<li><b>${p.k}</b> ${esc(p.n)}　<span>${esc(p.x)}・約 ${Math.round(d/10)*10} 公尺</span> <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n+" "+p.a)}" target="_blank" rel="noopener">導航↗</a></li>`).join("")}</ul></details>`}
+function renderSpotList(){
+  const box=document.getElementById("spotList"); if(!box)return;
+  const g=k=>SPOTS.filter(p=>p.k===k).map(p=>`<div class="row"><span class="dt">${p.k}</span><span class="t"><b>${esc(p.n)}</b>　${esc(p.x)}<br><small>${esc(p.a)}</small> <a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.n+" "+p.a)}" target="_blank" rel="noopener">導航↗</a> ${ckBtn("s:"+p.n,true)}</span></div>`).join("");
+  box.innerHTML=g("食")+g("店");wireCk(box);
+}
+function renderVdir(){
+  const from=TODAY<START?START:TODAY;
+  const ks=Object.keys(V).filter(k=>V[k].no).sort((a,b)=>V[a].no.localeCompare(V[b].no));
+  const box=document.getElementById("vdir");
+  box.innerHTML=ks.map(k=>{const v=V[k];
+    const n=E.filter(e=>!e.e&&e.v===k&&e.d>=from).length, x=E.filter(e=>e.e&&e.v===k&&e.e>=from).length;
+    return `<div role="button" tabindex="0" class="vd${/票券/.test(v.t||"")?" core":""}" data-v="${k}"><span class="no">${v.no}</span><span><b>${esc(v.n)}</b><small>${esc(v.a||"")}</small><small>${esc(v.h||"")}</small><a class="navl" href="${nav(k)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">導航 ↗</a>${WORKS[k]?`<span class="now wk">${WORKS[k].length} 件作品</span> `:""}${n||x?`<span class="now">${n?n+" 場活動":""}${n&&x?"・":""}${x?x+" 檔展覽":""}</span>`:""}</span></div>`}).join("");
+  box.querySelectorAll(".vd").forEach(b=>{const go=()=>{venueSel=b.dataset.v;view="all";syncVenueSelect();renderAll();document.getElementById("map").scrollIntoView({behavior:"smooth",block:"center"})};b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter")go()}});
+}
+function renderAll(){renderControls();renderDays();renderPins();renderList()}
+// ---------- 打卡本：check-ins with photos and notes ----------
+// Storage: Supabase (each signed-in user sees only their own rows and photo folder).
+// Fallback when the page runs without them: this browser only (localStorage, small photos).
+const MOODS=["超喜歡","有驚喜","想再來","好好吃","拍照好看","普通"];
+let CK=[]; let ckMode="local"; let ckUid=null, ckCloud=null, ckTab="v"; const photoUrl={};
+const ckLocalLoad=()=>{try{const a=JSON.parse(localStorage.getItem("tb_ck")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}};
+const ckLocalSave=()=>{try{localStorage.setItem("tb_ck",JSON.stringify(CK));return true}catch(e){return false}};
+CK=ckLocalLoad();
+function placeOf(key){
+  if(!key)return null;
+  if(key.startsWith("v:")){const v=V[key.slice(2)];return v?{name:v.n,no:v.no||"",kind:"展點",lat:v.lat,lng:v.lng,key}:null}
+  if(key.startsWith("s:")){const p=SPOTS.find(x=>x.n===key.slice(2));return p?{name:p.n,no:p.k,kind:p.k==="食"?"美食":"特色店",lat:p.lat,lng:p.lng,key}:null}
+  return null;
+}
+const ckOf=key=>CK.filter(c=>c.place===key).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const photoSrc=ph=>ph&&ph.path?(photoUrl[ph.path]||""):(ph&&typeof ph.data==="string"&&ph.data.startsWith("data:image/")?ph.data:"");
+function ckBtn(key,small){const n=ckOf(key).length;return `<button type="button" class="ckbtn${n?" done":""}" data-ck="${esc(key)}"${small?' style="margin:0 0 0 4px;padding:1px 8px;font-size:12px"':""}>${n?"✓ 已打卡"+(n>1?" ×"+n:"")+"・再打一次":"📍 打卡"}</button>`}
+function wireCk(root){root.querySelectorAll("button[data-ck]").forEach(b=>b.onclick=e=>{e.stopPropagation();openCk(b.dataset.ck)})}
+function ckSvg(){
+  const got=new Set(CK.map(c=>c.place));let s="";
+  got.forEach(key=>{const p=placeOf(key);if(!p)return;if(key.startsWith("v:")&&V[key.slice(2)].off)return;if(key.startsWith("s:")&&!showSpots)return;
+    const [x,y]=P(p.lat,p.lng);const cx=x-18,cy=y-22;
+    s+=`<g class="pinStamp" transform="rotate(-14 ${cx} ${cy})"><circle cx="${cx}" cy="${cy}" r="15" fill="#fff" stroke="#E8231F" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="#E8231F" stroke-width="1.2"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="13" font-weight="900" fill="#E8231F">到</text></g>`});
+  return s;
+}
+function renderCk(){
+  const vk=Object.keys(V).filter(k=>V[k].no).sort((a,b)=>V[a].no.localeCompare(V[b].no));
+  const vGot=vk.filter(k=>ckOf("v:"+k).length).length, sGot=SPOTS.filter(p=>ckOf("s:"+p.n).length).length;
+  document.getElementById("ckProg").textContent=`展點 ${vGot} / ${vk.length}・店 ${sGot} / ${SPOTS.length}`;
+  document.getElementById("ckBar").style.width=(vGot/vk.length*100)+"%";
+  document.querySelectorAll("#ckTabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ckTab));
+  const items=ckTab==="v"?vk.map(k=>"v:"+k):SPOTS.map(p=>"s:"+p.n);
+  const grid=document.getElementById("ckGrid");
+  grid.innerHTML=items.map(key=>{const p=placeOf(key),cs=ckOf(key),c=cs[0];const src=c&&c.photos&&c.photos.length?photoSrc(c.photos[0]):"";
+    return `<button type="button" class="slot${c?" got":""}${src?" ph":""}" data-ck="${esc(key)}" aria-label="${esc(p.name)}${c?"，已打卡":"，還沒打卡"}">${src?`<img src="${src}" alt="" loading="lazy">`:`<span class="sn">${esc(p.no)}</span><span class="st">${esc(p.name)}</span>`}${c?`<span class="ink">${esc(String(c.date).slice(5).replace("-","/"))}<br>到此</span>`:""}</button>`}).join("");
+  wireCk(grid);
+  const list=[...CK].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.ts||0)-(a.ts||0));
+  const d=document.getElementById("diary");
+  d.innerHTML=list.length?list.map(c=>{const p=placeOf(c.place)||{name:"（地點已移除）",kind:""};const ph=(c.photos||[]).map(photoSrc).filter(Boolean);
+    return `<article class="dcard">${ph.length?`<div class="ph">${ph.map(u=>`<img src="${u}" alt="" loading="lazy">`).join("")}</div>`:""}<h3>${esc(p.name)}</h3><div class="meta">${esc(c.date)}・${esc(p.kind)}</div>${c.mood?`<span class="mood">${esc(c.mood)}</span>`:""}${c.note?`<p>${esc(c.note)}</p>`:""}<div class="b"><button type="button" class="fbtn" data-ed="${esc(c.id)}">編輯</button><button type="button" class="ckbtn" style="margin:0" data-sh="${esc(c.id)}">做成分享卡</button></div></article>`}).join(""):`<div class="empty" style="grid-column:1/-1">還沒有打卡。去一個展點，拍張照，回來按「打卡」吧。</div>`;
+  d.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>openCk(null,b.dataset.ed));
+  d.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>shareCard(b.dataset.sh));
+  document.getElementById("ckStore").textContent=ckMode==="cloud"?"已登入：打卡、照片和心得存在你自己的雲端空間，只有你看得到，換手機或電腦登入一樣在。":(window.__sb?"還沒登入，目前只存在這個瀏覽器裡（照片會縮小存）。按上面的「登入 / 註冊」，之前的打卡會一起搬上雲端。":"目前只存在這個瀏覽器裡（照片會縮小存）。清除瀏覽器資料就會不見，記得把喜歡的做成分享卡存下來。");
+}
+function ckRefresh(){renderCk();renderPins();if(venueSel)renderList();renderSpotList()}
+
+// ---- dialog ----
+let ckEdit=null; // {id, place, date, note, mood, photos:[{id}|{data}], pending:[{blob,url}]}
+const today=()=>{const t=new Date(Date.now()+8*3600e3);return t.toISOString().slice(0,10)};
+function fillPlaces(sel){
+  const vk=Object.keys(V).filter(k=>V[k].no).sort((a,b)=>V[a].no.localeCompare(V[b].no));
+  document.getElementById("ckPlace").innerHTML=`<optgroup label="展點">${vk.map(k=>`<option value="v:${k}">${V[k].no} ${esc(V[k].n)}</option>`).join("")}</optgroup><optgroup label="吃吃逛逛">${SPOTS.map(p=>`<option value="s:${esc(p.n)}">${p.k}・${esc(p.n)}</option>`).join("")}</optgroup>`;
+  document.getElementById("ckPlace").value=sel;
+}
+function openCk(key,id){
+  const old=id?CK.find(c=>c.id===id):null;
+  ckEdit=old?{...old,photos:[...(old.photos||[])],pending:[]}:{id:null,place:key||(venueSel?"v:"+venueSel:"v:tam"),date:today(),note:"",mood:"",photos:[],pending:[]};
+  fillPlaces(ckEdit.place);
+  document.getElementById("ckTitle").textContent=old?"編輯打卡":"打卡蓋章";
+  document.getElementById("ckDate").value=ckEdit.date;
+  document.getElementById("ckNote").value=ckEdit.note||"";
+  document.getElementById("ckDel").hidden=!old;
+  document.getElementById("ckErr").textContent="";
+  drawMoods();drawPhotos();
+  const dl=document.getElementById("ckDlg");try{dl.showModal()}catch(e){dl.setAttribute("open","")}
+}
+function drawMoods(){const b=document.getElementById("ckMoods");b.innerHTML=MOODS.map(m=>`<button type="button" class="pchip" aria-pressed="${ckEdit.mood===m}">${m}</button>`).join("");b.querySelectorAll("button").forEach((x,i)=>x.onclick=()=>{ckEdit.mood=ckEdit.mood===MOODS[i]?"":MOODS[i];drawMoods()})}
+function drawPhotos(){
+  const row=document.getElementById("ckPhotos");
+  const all=[...ckEdit.photos.map((p,i)=>({src:photoSrc(p),k:"s",i})),...ckEdit.pending.map((p,i)=>({src:p.url,k:"p",i}))];
+  row.innerHTML=all.map(a=>`<div class="th"><img src="${a.src}" alt=""><button type="button" aria-label="移除照片" data-k="${a.k}" data-i="${a.i}">✕</button></div>`).join("")+(all.length<4?`<label class="phadd">＋照片<input type="file" accept="image/*" multiple id="ckFile"></label>`:"");
+  row.querySelectorAll("button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.dataset.k==="s")ckEdit.photos.splice(i,1);else{URL.revokeObjectURL(ckEdit.pending[i].url);ckEdit.pending.splice(i,1)}drawPhotos()});
+  const f=document.getElementById("ckFile");
+  if(f)f.onchange=async()=>{const files=[...f.files].slice(0,4-all.length);document.getElementById("ckErr").textContent=files.length?"照片處理中…":"";
+    for(const file of files){try{const big=ckMode==="cloud"&&ckCloud;const blob=await shrink(file,big?1600:420,big?.85:.65);ckEdit.pending.push({blob,url:URL.createObjectURL(blob)})}catch(e){document.getElementById("ckErr").textContent="有一張照片讀不了，換一張試試。"}}
+    if(document.getElementById("ckErr").textContent==="照片處理中…")document.getElementById("ckErr").textContent="";drawPhotos()};
+}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();if(/^https?:/.test(src))i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function shrink(file,max,q){
+  const url=URL.createObjectURL(file);
+  try{let src;try{src=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){src=await loadImg(url)}
+    const w=src.width,h=src.height,s=Math.min(1,max/Math.max(w,h));const c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(h*s);
+    c.getContext("2d").drawImage(src,0,0,c.width,c.height);
+    return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error("toBlob")),"image/jpeg",q));
+  }finally{URL.revokeObjectURL(url)}
+}
+const blobToData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+document.getElementById("ckCancel").onclick=()=>{ckEdit&&ckEdit.pending.forEach(p=>URL.revokeObjectURL(p.url));document.getElementById("ckDlg").close()};
+document.getElementById("ckSave").onclick=async()=>{
+  const btn=document.getElementById("ckSave"),err=document.getElementById("ckErr");
+  ckEdit.place=document.getElementById("ckPlace").value;ckEdit.date=document.getElementById("ckDate").value||today();ckEdit.note=document.getElementById("ckNote").value.slice(0,1000);
+  btn.disabled=true;err.textContent="儲存中…";
+  try{
+    const photos=[...ckEdit.photos];
+    for(const p of ckEdit.pending){
+      if(ckMode==="cloud"&&ckCloud){photos.push(await ckCloud.upload(p.blob))}
+      else photos.push({data:await blobToData(p.blob)});
+    }
+    const rec={place:ckEdit.place,date:ckEdit.date,note:ckEdit.note,mood:ckEdit.mood||"",photos,ts:Date.now()};
+    if(ckMode==="cloud"){const old=ckEdit.id?CK.find(c=>c.id===ckEdit.id):null;rec.id=await ckCloud.save(rec,ckEdit.id);if(old){const keep=new Set(photos.map(p=>p.path));ckCloud.removePhotos((old.photos||[]).map(p=>p.path).filter(p=>p&&!keep.has(p)))}}
+    else{rec.id=ckEdit.id||("c"+Date.now().toString(36));}
+    const i=CK.findIndex(c=>c.id===rec.id);if(i>=0)CK[i]=rec;else CK.push(rec);
+    if(ckMode!=="cloud"&&!ckLocalSave()){CK=ckLocalLoad();throw new Error("quota")}
+    ckEdit.pending.forEach(p=>URL.revokeObjectURL(p.url));
+    document.getElementById("ckDlg").close();ckRefresh();stampPop(rec);
+  }catch(e){err.textContent=e&&e.message==="quota"?"這台裝置的空間滿了，少放一兩張照片再試。":"沒存成功（"+(e&&e.code||"網路")+"），等一下再按一次。"}
+  finally{btn.disabled=false}
+};
+document.getElementById("ckDel").onclick=async()=>{
+  const id=ckEdit.id;if(!id)return;const err=document.getElementById("ckErr");
+  if(document.getElementById("ckDel").dataset.sure!=="1"){document.getElementById("ckDel").dataset.sure="1";document.getElementById("ckDel").textContent="確定刪除？再按一次";return}
+  document.getElementById("ckDel").dataset.sure="";document.getElementById("ckDel").textContent="刪除這筆";
+  try{
+    const old=CK.find(c=>c.id===id);
+    if(ckMode==="cloud"){await ckCloud.remove(id,old&&old.photos)}
+    CK=CK.filter(c=>c.id!==id);if(ckMode!=="cloud")ckLocalSave();
+    document.getElementById("ckDlg").close();ckRefresh();
+  }catch(e){err.textContent="刪除失敗，等一下再試。"}
+};
+function stampPop(rec){const p=placeOf(rec.place);if(!p)return;const d=document.createElement("div");d.textContent="蓋章成功！"+p.name;d.style.cssText="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) rotate(-8deg);background:#fff;color:#E8231F;border:4px solid #E8231F;font-weight:900;font-size:22px;padding:14px 22px;z-index:99;box-shadow:6px 6px 0 #111;pointer-events:none";document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
+document.getElementById("ckNew").onclick=()=>openCk(null);
+document.querySelectorAll("#ckTabs button").forEach(b=>b.onclick=()=>{ckTab=b.dataset.t;renderCk()});
+
+// ---- share card ----
+let shBlob=null, shText="";
+function wrapText(ctx,t,maxW){const out=[];String(t).split("\n").forEach(par=>{let line="";for(const ch of par){if(ctx.measureText(line+ch).width>maxW){out.push(line);line=ch}else line+=ch}out.push(line)});return out}
+async function shareCard(id){
+  const c=CK.find(x=>x.id===id);if(!c)return;const p=placeOf(c.place)||{name:"",kind:""};
+  const W2=1080,H2=1350,cv=document.createElement("canvas");cv.width=W2;cv.height=H2;const x=cv.getContext("2d");
+  try{await document.fonts.ready}catch(e){}
+  x.fillStyle="#F3F1EA";x.fillRect(0,0,W2,H2);
+  x.fillStyle="rgba(17,17,17,.10)";for(let yy=0;yy<H2;yy+=14)for(let xx=(yy/14%2)*7;xx<W2;xx+=14){x.beginPath();x.arc(xx,yy,2,0,7);x.fill()}
+  x.strokeStyle="#E4E3DA";x.lineWidth=2;for(let g=0;g<W2;g+=68){x.beginPath();x.moveTo(g,0);x.lineTo(g,H2);x.stroke()}for(let g=0;g<H2;g+=68){x.beginPath();x.moveTo(0,g);x.lineTo(W2,g);x.stroke()}
+  const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  // photo panel
+  const srcs=(c.photos||[]).map(photoSrc).filter(Boolean);let imgs=[];
+  for(const s of srcs.slice(0,4)){try{imgs.push(await loadImg(s))}catch(e){}}
+  const px=70,py=70,pw=W2-140,ph=imgs.length?720:300;
+  x.fillStyle="#111";x.fillRect(px+12,py+12,pw,ph);x.fillStyle="#fff";x.fillRect(px,py,pw,ph);
+  const cover=(im,X,Y,w,h)=>{const s=Math.max(w/im.width,h/im.height),sw=w/s,sh=h/s;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,X,Y,w,h)};
+  const gap=10,ix=px+16,iy=py+16,iw=pw-32,ih=ph-32;
+  if(imgs.length===1)cover(imgs[0],ix,iy,iw,ih);
+  else if(imgs.length===2){cover(imgs[0],ix,iy,(iw-gap)/2,ih);cover(imgs[1],ix+(iw+gap)/2,iy,(iw-gap)/2,ih)}
+  else if(imgs.length===3){cover(imgs[0],ix,iy,iw*.6,ih);cover(imgs[1],ix+iw*.6+gap,iy,iw*.4-gap,(ih-gap)/2);cover(imgs[2],ix+iw*.6+gap,iy+(ih+gap)/2,iw*.4-gap,(ih-gap)/2)}
+  else if(imgs.length>=4){const w=(iw-gap)/2,h=(ih-gap)/2;imgs.slice(0,4).forEach((im,i)=>cover(im,ix+(i%2)*(w+gap),iy+Math.floor(i/2)*(h+gap),w,h))}
+  else{x.fillStyle="#F6C79A";x.fillRect(ix,iy,iw,ih);x.fillStyle="#111";x.font=`900 64px ${F}`;x.textAlign="center";x.fillText(p.name,W2/2,iy+ih/2+22);x.textAlign="left"}
+  x.strokeStyle="#111";x.lineWidth=4;x.strokeRect(px,py,pw,ph);
+  // stamp
+  const sx=W2-210,sy=py+ph-10;x.save();x.translate(sx,sy);x.rotate(-.25);x.fillStyle="rgba(255,255,255,.9)";x.beginPath();x.arc(0,0,105,0,7);x.fill();x.strokeStyle="#E8231F";x.lineWidth=8;x.beginPath();x.arc(0,0,105,0,7);x.stroke();x.lineWidth=3;x.beginPath();x.arc(0,0,86,0,7);x.stroke();
+  x.fillStyle="#E8231F";x.textAlign="center";x.font=`900 30px ${F}`;x.fillText("府城迴圈",0,-26);x.font=`700 44px "Space Grotesk",${F}`;x.fillText(String(c.date).slice(5).replace("-","/"),0,22);x.font=`900 26px ${F}`;x.fillText("到此一遊",0,60);x.restore();x.textAlign="left";
+  // text
+  let y=py+ph+80;x.fillStyle="#111";x.font=`900 64px ${F}`;wrapText(x,p.name,W2-300).slice(0,2).forEach(l=>{x.fillText(l,px,y);y+=74});
+  x.font=`500 30px ${F}`;x.fillStyle="#55555F";x.fillText(`${c.date}・${p.kind}${c.mood?"・"+c.mood:""}`,px,y);y+=58;
+  if(c.note){x.fillStyle="#111";x.font=`500 36px ${F}`;const ls=wrapText(x,c.note,pw);const room=Math.max(1,Math.floor((H2-110-y)/52));ls.slice(0,room).forEach((l,i)=>{x.fillText(i===room-1&&ls.length>room?l.slice(0,-1)+"…":l,px,y);y+=52})}
+  x.fillStyle="#111";x.fillRect(0,H2-70,W2,70);x.fillStyle="#FFE600";x.font=`700 28px ${F}`;x.fillText("2026 臺南美術雙年展・府城打卡本",px,H2-25);
+  try{shBlob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error("blob")),"image/jpeg",.92))}catch(e){shBlob=null}
+  shText=`${p.name}｜${c.date}${c.mood?"｜"+c.mood:""}\n${c.note||""}\n#2026臺南美術雙年展`.trim();
+  const prev=document.getElementById("shPrev");prev.innerHTML="";
+  if(shBlob){const im=new Image();im.alt="分享卡預覽";im.src=URL.createObjectURL(shBlob);prev.appendChild(im)}else prev.textContent="這張照片沒辦法做成卡片，可以先複製心得文字。";
+  const canShare=!!(shBlob&&navigator.canShare&&navigator.canShare({files:[new File([shBlob],"card.jpg",{type:"image/jpeg"})]}));
+  document.getElementById("shShare").hidden=!canShare;
+  document.getElementById("shMsg").textContent="手機上可以長按圖片儲存，或按下面的按鈕。";
+  const dl=document.getElementById("shDlg");try{dl.showModal()}catch(e){dl.setAttribute("open","")}
+}
+document.getElementById("shClose").onclick=()=>document.getElementById("shDlg").close();
+document.getElementById("shCopy").onclick=async()=>{const m=document.getElementById("shMsg");try{await navigator.clipboard.writeText(shText);m.textContent="心得文字已複製，可以貼到 IG、Line 或臉書。"}catch(e){m.textContent="這裡不能直接複製，長按上面的文字或手動選取吧。"}};
+document.getElementById("shShare").onclick=async()=>{const m=document.getElementById("shMsg");try{await navigator.share({files:[new File([shBlob],"府城打卡.jpg",{type:"image/jpeg"})],text:shText})}catch(e){if(e&&e.name!=="AbortError")m.textContent="這裡不能直接分享，改按「存成圖片」。"}};
+document.getElementById("shSave").onclick=async()=>{const m=document.getElementById("shMsg");if(!shBlob){m.textContent="沒有圖片可以存。";return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(shBlob);a.download="府城打卡.jpg";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);m.textContent="存好了，看一下下載資料夾。手機也可以長按圖片儲存。"}catch(e){m.textContent="這裡沒辦法直接下載，請長按（或右鍵）上面的圖片另存。"}};
+
+renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();renderFavs();renderRec();renderVdir();renderSpotList();document.getElementById("spotT").onclick=e=>{showSpots=!showSpots;e.target.setAttribute("aria-pressed",showSpots);renderPins()};renderCk();confetti();
+</script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ---- 雲端：Supabase 登入 + 每人私人的打卡、照片、收藏 ----
+// Without config.js values the site still works, saving only in this browser.
+(function(){
+  const cfg=window.SITE_CONFIG||{};
+  const box=document.getElementById("acct");
+  if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){box.hidden=true;return}
+  const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+  window.__sb=sb;
+  const BK="photos";
+  const signPaths=async paths=>{
+    const need=[...new Set(paths)].filter(p=>p&&!photoUrl[p]);
+    if(!need.length)return;
+    const {data}=await sb.storage.from(BK).createSignedUrls(need,60*60*24*6);
+    (data||[]).forEach(r=>{if(r.signedUrl&&r.path)photoUrl[r.path]=r.signedUrl});
+  };
+  const pathsOf=list=>list.flatMap(c=>(c.photos||[]).map(p=>p.path).filter(Boolean));
+  const fromRow=r=>({id:r.id,place:r.place,date:String(r.date).slice(0,10),note:r.note||"",mood:r.mood||"",photos:Array.isArray(r.photos)?r.photos:[],ts:r.ts||0});
+
+  // ---- storage hooks used by the 打卡本 code ----
+  ckCloud={
+    async upload(blob){
+      const path=ckUid+"/"+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))+".jpg";
+      const {error}=await sb.storage.from(BK).upload(path,blob,{contentType:"image/jpeg",upsert:false});
+      if(error)throw Object.assign(new Error(error.message),{code:"上傳照片"});
+      await signPaths([path]);
+      return {path};
+    },
+    async save(rec,id){
+      const row={place:rec.place,date:rec.date,note:rec.note,mood:rec.mood,photos:rec.photos,ts:rec.ts};
+      const q=id?sb.from("checkins").update(row).eq("id",id).select().single():sb.from("checkins").insert(row).select().single();
+      const {data,error}=await q;
+      if(error)throw Object.assign(new Error(error.message),{code:"資料庫"});
+      return data.id;
+    },
+    async remove(id,photos){
+      const {error}=await sb.from("checkins").delete().eq("id",id);
+      if(error)throw error;
+      const ps=(photos||[]).map(p=>p.path).filter(Boolean);
+      if(ps.length)try{await sb.storage.from(BK).remove(ps)}catch(e){}
+    },
+    async removePhotos(paths){if(paths.length)try{await sb.storage.from(BK).remove(paths)}catch(e){}}
+  };
+
+  // ---- 收藏與蓋章同步 ----
+  let prefTimer=null;
+  prefSync=()=>{if(!ckUid)return;clearTimeout(prefTimer);prefTimer=setTimeout(async()=>{
+    try{await sb.from("prefs").upsert({user_id:ckUid,favs:[...favs],done:[...done],updated_at:new Date().toISOString()})}catch(e){}
+  },600)};
+
+  async function loadAll(){
+    const {data,error}=await sb.from("checkins").select("*").order("date",{ascending:false});
+    if(error)throw error;
+    const list=(data||[]).map(fromRow);
+    await signPaths(pathsOf(list));
+    CK=list;
+  }
+  async function migrateLocal(){
+    const local=ckLocalLoad();if(!local.length)return;
+    let ok=true;
+    for(const c of local){
+      try{
+        const ph=[];
+        for(const p of c.photos||[]){
+          if(p.data){try{const b=await (await fetch(p.data)).blob();ph.push(await ckCloud.upload(b))}catch(e){}}
+          else if(p.path)ph.push(p);
+        }
+        await ckCloud.save({place:c.place,date:c.date,note:c.note||"",mood:c.mood||"",photos:ph,ts:c.ts||Date.now()});
+      }catch(e){ok=false}
+    }
+    if(ok)try{localStorage.removeItem("tb_ck")}catch(e){}
+  }
+  async function loadPrefs(){
+    const {data}=await sb.from("prefs").select("favs,done").eq("user_id",ckUid).maybeSingle();
+    const before=favs.size+done.size;
+    (data&&data.favs||[]).forEach(x=>favs.add(x));(data&&data.done||[]).forEach(x=>done.add(x));
+    store.set("tb_favs",[...favs]);store.set("tb_done",[...done]);
+    if(!data||favs.size+done.size!==((data.favs||[]).length+(data.done||[]).length))prefSync();
+    if(before!==favs.size+done.size||data){renderList();renderFavs();renderRec()}
+  }
+
+  let busy=false;
+  async function onUser(user){
+    if(!user){
+      if(ckMode==="cloud"){ckMode="local";ckUid=null;CK=ckLocalLoad();ckRefresh()}
+      drawAcct(null);return;
+    }
+    if(busy||ckUid===user.id)return drawAcct(user);
+    busy=true;ckUid=user.id;drawAcct(user,"同步中…");
+    try{
+      ckMode="cloud";
+      await migrateLocal();
+      await loadAll();
+      await loadPrefs();
+      ckRefresh();drawAcct(user);
+    }catch(e){
+      ckMode="local";ckUid=null;CK=ckLocalLoad();ckRefresh();
+      drawAcct(null,"連不上雲端，先存在這台裝置。");
+    }finally{busy=false}
+  }
+
+  // ---- 帳號列與登入視窗 ----
+  function mask(email){if(!email)return"";const [a,b]=email.split("@");return (a.length<=2?a[0]:a.slice(0,2))+"•••@"+(b||"")}
+  function drawAcct(user,msg){
+    box.hidden=false;
+    if(user){
+      box.innerHTML=`<span class="adot on"></span><span class="atxt">${msg?esc(msg):"已登入 "+esc(mask(user.email))+"・打卡存雲端"}</span><button type="button" class="fbtn sm" id="acctOut">登出</button>`;
+      document.getElementById("acctOut").onclick=async()=>{await sb.auth.signOut();try{localStorage.removeItem("tb_favs");localStorage.removeItem("tb_done")}catch(e){}favs.clear();done.clear();renderList();renderFavs();renderRec()};
+    }else{
+      box.innerHTML=`<span class="adot"></span><span class="atxt">${msg?esc(msg):"登入後，打卡、照片、收藏換手機也還在"}</span><button type="button" class="ckbtn" id="acctIn" style="margin:0">登入 / 註冊</button>`;
+      document.getElementById("acctIn").onclick=openLogin;
+    }
+  }
+  let loginEmail="";
+  function openLogin(){
+    const d=document.getElementById("lgDlg");
+    document.getElementById("lgStep2").hidden=true;document.getElementById("lgStep1").hidden=false;
+    document.getElementById("lgMsg").textContent="";
+    try{d.showModal()}catch(e){d.setAttribute("open","")}
+    setTimeout(()=>document.getElementById("lgEmail").focus(),50);
+  }
+  document.getElementById("lgClose").onclick=()=>document.getElementById("lgDlg").close();
+  document.getElementById("lgSend").onclick=async()=>{
+    const m=document.getElementById("lgMsg"),btn=document.getElementById("lgSend");
+    const email=document.getElementById("lgEmail").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="email 好像打錯了，再檢查一下。";return}
+    btn.disabled=true;m.textContent="寄送中…";
+    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
+    btn.disabled=false;
+    if(error){m.textContent=/rate|seconds/i.test(error.message)?"寄太快了，等一分鐘再試。":"寄不出去："+error.message;return}
+    loginEmail=email;
+    document.getElementById("lgStep1").hidden=true;document.getElementById("lgStep2").hidden=false;
+    m.textContent="";
+  };
+  document.getElementById("lgVerify").onclick=async()=>{
+    const m=document.getElementById("lgMsg"),code=document.getElementById("lgCode").value.replace(/\D/g,"");
+    if(code.length<6){m.textContent="驗證碼是信裡的數字。";return}
+    m.textContent="確認中…";
+    const {error}=await sb.auth.verifyOtp({email:loginEmail,token:code,type:"email"});
+    if(error){m.textContent="驗證碼不對或過期了，重寄一次試試。";return}
+    document.getElementById("lgDlg").close();
+  };
+  document.getElementById("lgBack").onclick=()=>{document.getElementById("lgStep2").hidden=true;document.getElementById("lgStep1").hidden=false};
+
+  sb.auth.onAuthStateChange((ev,session)=>{
+    const u=session&&session.user||null;
+    setTimeout(()=>onUser(u),0);
+    if(u&&document.getElementById("lgDlg").open)document.getElementById("lgDlg").close();
+    if(u&&/access_token|type=magiclink/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+  });
+  drawAcct(null);
+  sb.auth.getSession().then(({data})=>onUser(data&&data.session&&data.session.user||null));
+  // refresh signed photo links and data when coming back to the tab
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&ckMode==="cloud"&&!busy)loadAll().then(ckRefresh).catch(()=>{})});
+})();
+</script>
+
+</body></html>
