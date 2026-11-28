@@ -1279,6 +1279,12 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
   if(!cfg.supabaseUrl||!cfg.supabaseAnonKey||!window.supabase){box.hidden=true;return}
   const sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
   window.__sb=sb;
+  // show why a login link failed (expired, already used, wrong redirect)
+  let linkErr="";
+  try{const q=new URLSearchParams((location.hash||"").replace(/^#/,"")+"&"+(location.search||"").replace(/^\?/,""));
+    const code=q.get("error_code")||"",d=q.get("error_description")||q.get("error")||"";
+    if(d)linkErr=/expired|invalid/i.test(code+d)?"登入連結過期或已用過了，請重新寄一封，或改用信裡的驗證碼。":"登入沒成功："+d;
+  }catch(e){}
   const BK="photos";
   const signPaths=async paths=>{
     const need=[...new Set(paths)].filter(p=>p&&!photoUrl[p]);
@@ -1379,6 +1385,7 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
       box.innerHTML=`<span class="adot on"></span><span class="atxt">${msg?esc(msg):"已登入 "+esc(mask(user.email))+"・打卡存雲端"}</span><button type="button" class="fbtn sm" id="acctOut">登出</button>`;
       document.getElementById("acctOut").onclick=async()=>{await sb.auth.signOut();try{localStorage.removeItem("tb_favs");localStorage.removeItem("tb_done")}catch(e){}favs.clear();done.clear();renderList();renderFavs();renderRec()};
     }else{
+      if(!msg&&linkErr)msg=linkErr;
       box.innerHTML=`<span class="adot"></span><span class="atxt">${msg?esc(msg):"登入後，打卡、照片、收藏換手機也還在"}</span><button type="button" class="ckbtn" id="acctIn" style="margin:0">登入 / 註冊</button>`;
       document.getElementById("acctIn").onclick=openLogin;
     }
@@ -1418,6 +1425,7 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
     const u=session&&session.user||null;
     setTimeout(()=>onUser(u),0);
     if(u&&document.getElementById("lgDlg").open)document.getElementById("lgDlg").close();
+    if(u)linkErr="";
     if(u&&/access_token|type=magiclink/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
   });
   drawAcct(null);
