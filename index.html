@@ -311,7 +311,7 @@ dialog.ck textarea{min-height:110px;resize:vertical}
 .acct .atxt{flex:1;min-width:160px}
 .adot{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--w98)}
 .adot.on{background:var(--lime)}
-dialog.ck input[type=email],dialog.ck input[inputmode=numeric]{font:inherit;font-size:16px;border:2px solid var(--ink);padding:8px;background:var(--paper);color:var(--ink);width:100%}
+dialog.ck input[type=email],dialog.ck input[type=password]{font:inherit;font-size:16px;border:2px solid var(--ink);padding:8px;background:var(--paper);color:var(--ink);width:100%}
 </style>
 </head><body>
 <div class="wrap">
@@ -434,16 +434,18 @@ dialog.ck input[type=email],dialog.ck input[inputmode=numeric]{font:inherit;font
   </form></dialog>
 
   <dialog class="ck" id="lgDlg"><form method="dialog" onsubmit="return false">
-    <h2>登入 / 註冊</h2>
+    <h2 id="lgTitle">登入 / 註冊</h2>
     <div id="lgStep1" style="display:flex;flex-direction:column;gap:10px">
-      <p class="ckmsg">輸入 email，我們會寄一封登入信給你，不用設密碼。第一次登入就會自動建立帳號。</p>
-      <label class="l" for="lgEmail">Email</label><input type="email" id="lgEmail" autocomplete="email" placeholder="you@example.com">
-      <div class="dbtns"><button type="button" class="fbtn" id="lgClose">取消</button><button type="button" class="ckbtn" id="lgSend" style="margin:0">寄登入信</button></div>
+      <p class="ckmsg">用 email 和密碼登入。第一次用請按「註冊新帳號」。</p>
+      <label class="l" for="lgEmail">Email</label><input type="email" id="lgEmail" autocomplete="username" placeholder="you@example.com">
+      <label class="l" for="lgPw">密碼（至少 6 個字）</label><input type="password" id="lgPw" autocomplete="current-password">
+      <div class="dbtns"><button type="button" class="fbtn" id="lgClose">取消</button><button type="button" class="fbtn" id="lgSignup">註冊新帳號</button><button type="button" class="ckbtn" id="lgLogin" style="margin:0">登入</button></div>
+      <div class="dbtns" style="justify-content:flex-start"><button type="button" class="fbtn sm" id="lgForgot">忘記密碼／還沒設密碼</button><button type="button" class="fbtn sm" id="lgSend">改用登入信</button></div>
     </div>
-    <div id="lgStep2" hidden style="display:flex;flex-direction:column;gap:10px">
-      <p class="ckmsg">信寄出了！打開信，按裡面的連結就會登入（一兩分鐘內沒收到，看一下垃圾郵件）。如果信裡有數字驗證碼，也可以直接輸入：</p>
-      <label class="l" for="lgCode">驗證碼</label><input inputmode="numeric" id="lgCode" autocomplete="one-time-code" maxlength="10" placeholder="6 位數字">
-      <div class="dbtns"><button type="button" class="fbtn" id="lgBack">換一個 email</button><button type="button" class="ckbtn" id="lgVerify" style="margin:0">確認</button></div>
+    <div id="lgStep3" hidden style="display:flex;flex-direction:column;gap:10px">
+      <p class="ckmsg">設定一組密碼，之後在任何手機、電腦、瀏覽器都能用 email ＋ 這組密碼登入。</p>
+      <label class="l" for="lgNewPw">新密碼（至少 6 個字）</label><input type="password" id="lgNewPw" autocomplete="new-password">
+      <div class="dbtns"><button type="button" class="fbtn" id="lgPwCancel">之後再說</button><button type="button" class="ckbtn" id="lgPwSave" style="margin:0">儲存密碼</button></div>
     </div>
     <p class="ckmsg" id="lgMsg" role="status"></p>
   </form></dialog>
@@ -1283,7 +1285,7 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
   let linkErr="";
   try{const q=new URLSearchParams((location.hash||"").replace(/^#/,"")+"&"+(location.search||"").replace(/^\?/,""));
     const code=q.get("error_code")||"",d=q.get("error_description")||q.get("error")||"";
-    if(d)linkErr=/expired|invalid/i.test(code+d)?"登入連結過期或已用過了，請重新寄一封，或改用信裡的驗證碼。":"登入沒成功："+d;
+    if(d)linkErr=/expired|invalid/i.test(code+d)?"信裡的連結過期或已用過了，請重新寄一封。":"登入沒成功："+d;
   }catch(e){}
   const BK="photos";
   const signPaths=async paths=>{
@@ -1382,7 +1384,8 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
   function drawAcct(user,msg){
     box.hidden=false;
     if(user){
-      box.innerHTML=`<span class="adot on"></span><span class="atxt">${msg?esc(msg):"已登入 "+esc(mask(user.email))+"・打卡存雲端"}</span><button type="button" class="fbtn sm" id="acctOut">登出</button>`;
+      box.innerHTML=`<span class="adot on"></span><span class="atxt">${msg?esc(msg):"已登入 "+esc(mask(user.email))+"・打卡存雲端"}</span><button type="button" class="fbtn sm" id="acctPw">設定密碼</button><button type="button" class="fbtn sm" id="acctOut">登出</button>`;
+      document.getElementById("acctPw").onclick=openSetPw;
       document.getElementById("acctOut").onclick=async()=>{await sb.auth.signOut();try{localStorage.removeItem("tb_favs");localStorage.removeItem("tb_done")}catch(e){}favs.clear();done.clear();renderList();renderFavs();renderRec()};
     }else{
       if(!msg&&linkErr)msg=linkErr;
@@ -1390,43 +1393,62 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
       document.getElementById("acctIn").onclick=openLogin;
     }
   }
-  let loginEmail="";
-  function openLogin(){
-    const d=document.getElementById("lgDlg");
-    document.getElementById("lgStep2").hidden=true;document.getElementById("lgStep1").hidden=false;
-    document.getElementById("lgMsg").textContent="";
-    try{d.showModal()}catch(e){d.setAttribute("open","")}
-    setTimeout(()=>document.getElementById("lgEmail").focus(),50);
-  }
-  document.getElementById("lgClose").onclick=()=>document.getElementById("lgDlg").close();
-  document.getElementById("lgSend").onclick=async()=>{
-    const m=document.getElementById("lgMsg"),btn=document.getElementById("lgSend");
-    const email=document.getElementById("lgEmail").value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent="email 好像打錯了，再檢查一下。";return}
-    btn.disabled=true;m.textContent="寄送中…";
-    const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
-    btn.disabled=false;
-    if(error){m.textContent=/rate|seconds/i.test(error.message)?"寄太快了，等一分鐘再試。":"寄不出去："+error.message;return}
-    loginEmail=email;
-    document.getElementById("lgStep1").hidden=true;document.getElementById("lgStep2").hidden=false;
-    m.textContent="";
-  };
-  document.getElementById("lgVerify").onclick=async()=>{
-    const m=document.getElementById("lgMsg"),code=document.getElementById("lgCode").value.replace(/\D/g,"");
-    if(code.length<6){m.textContent="驗證碼是信裡的數字。";return}
-    m.textContent="確認中…";
-    const {error}=await sb.auth.verifyOtp({email:loginEmail,token:code,type:"email"});
-    if(error){m.textContent="驗證碼不對或過期了，重寄一次試試。";return}
-    document.getElementById("lgDlg").close();
-  };
-  document.getElementById("lgBack").onclick=()=>{document.getElementById("lgStep2").hidden=true;document.getElementById("lgStep1").hidden=false};
+  const $=id=>document.getElementById(id);
+  const msgOf=e=>{const t=(e&&e.message)||"";
+    if(/Invalid login/i.test(t))return "email 或密碼不對。第一次用請按「註冊新帳號」；之前用登入信登入過的，按「忘記密碼／還沒設密碼」設一組。";
+    if(/not confirmed/i.test(t))return "還沒確認 email：去信箱按確認信裡的連結（用哪個 App 開都可以），再回來按登入。";
+    if(/rate|seconds|too many/i.test(t))return "寄太快了，等一分鐘再試。";
+    if(/at least|weak|short/i.test(t))return "密碼太短，至少 6 個字。";
+    if(/already registered|exists/i.test(t))return "這個 email 已經註冊過了，直接按登入；沒設過或忘記密碼，就按「忘記密碼／還沒設密碼」。";
+    return "沒成功："+t};
+  const show=step=>{["lgStep1","lgStep3"].forEach(x=>$(x).hidden=x!==step);$("lgTitle").textContent=step==="lgStep3"?"設定密碼":"登入 / 註冊"};
+  const openDlg=()=>{const d=$("lgDlg");if(!d.open)try{d.showModal()}catch(e){d.setAttribute("open","")}};
+  function openLogin(){show("lgStep1");$("lgMsg").textContent="";openDlg();setTimeout(()=>$("lgEmail").focus(),50)}
+  function openSetPw(){show("lgStep3");$("lgMsg").textContent="";openDlg();setTimeout(()=>$("lgNewPw").focus(),50)}
+  const creds=()=>{const email=$("lgEmail").value.trim(),password=$("lgPw").value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("lgMsg").textContent="email 好像打錯了，再檢查一下。";return null}
+    return {email,password}};
+  const busyBtn=async(btn,fn)=>{btn.disabled=true;try{await fn()}catch(e){$("lgMsg").textContent=msgOf(e)}finally{btn.disabled=false}};
+  const back=location.origin+location.pathname;
+  $("lgClose").onclick=()=>$("lgDlg").close();
+  $("lgLogin").onclick=()=>busyBtn($("lgLogin"),async()=>{const c=creds();if(!c)return;
+    if(c.password.length<6){$("lgMsg").textContent="請輸入密碼。";return}
+    $("lgMsg").textContent="登入中…";
+    const {error}=await sb.auth.signInWithPassword(c);
+    if(error){$("lgMsg").textContent=msgOf(error);return}
+    $("lgDlg").close()});
+  $("lgSignup").onclick=()=>busyBtn($("lgSignup"),async()=>{const c=creds();if(!c)return;
+    if(c.password.length<6){$("lgMsg").textContent="先設一組密碼（至少 6 個字），再按註冊。";return}
+    $("lgMsg").textContent="註冊中…";
+    const {data,error}=await sb.auth.signUp({...c,options:{emailRedirectTo:back}});
+    if(error){$("lgMsg").textContent=msgOf(error);return}
+    if(data&&data.session){$("lgDlg").close();return}
+    if(data&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){$("lgMsg").textContent=msgOf({message:"already registered"});return}
+    $("lgMsg").textContent="確認信寄出了！去信箱按信裡的連結確認（用哪個 App 開都可以），再回到這裡按「登入」。"});
+  $("lgForgot").onclick=()=>busyBtn($("lgForgot"),async()=>{const c=creds();if(!c)return;
+    $("lgMsg").textContent="寄送中…";
+    const {error}=await sb.auth.resetPasswordForEmail(c.email,{redirectTo:back});
+    $("lgMsg").textContent=error?msgOf(error):"信寄出了！按信裡的連結會打開網站，讓你設定密碼（用哪個 App 開都可以）。設好後回到這裡，用 email ＋ 密碼登入。"});
+  $("lgSend").onclick=()=>busyBtn($("lgSend"),async()=>{const c=creds();if(!c)return;
+    $("lgMsg").textContent="寄送中…";
+    const {error}=await sb.auth.signInWithOtp({email:c.email,options:{emailRedirectTo:back,shouldCreateUser:true}});
+    $("lgMsg").textContent=error?msgOf(error):"登入信寄出了。iPhone 上建議長按信裡的連結 →「拷貝連結」→ 貼到 Safari 開。"});
+  $("lgPwCancel").onclick=()=>$("lgDlg").close();
+  $("lgPwSave").onclick=()=>busyBtn($("lgPwSave"),async()=>{const pw=$("lgNewPw").value;
+    if(pw.length<6){$("lgMsg").textContent="密碼至少 6 個字。";return}
+    $("lgMsg").textContent="儲存中…";
+    const {error}=await sb.auth.updateUser({password:pw});
+    if(error){$("lgMsg").textContent=msgOf(error);return}
+    $("lgMsg").textContent="密碼設好了！之後在任何手機、電腦都能用 email ＋ 密碼登入。";
+    setTimeout(()=>$("lgDlg").close(),2000)});
 
   sb.auth.onAuthStateChange((ev,session)=>{
     const u=session&&session.user||null;
     setTimeout(()=>onUser(u),0);
-    if(u&&document.getElementById("lgDlg").open)document.getElementById("lgDlg").close();
+    if(ev==="PASSWORD_RECOVERY")setTimeout(openSetPw,0);
+    else if(u&&ev==="SIGNED_IN"&&$("lgDlg").open&&$("lgStep3").hidden)$("lgDlg").close();
     if(u)linkErr="";
-    if(u&&/access_token|type=magiclink/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+    if(u&&/access_token|type=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
   });
   drawAcct(null);
   sb.auth.getSession().then(({data})=>onUser(data&&data.session&&data.session.user||null));
