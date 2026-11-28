@@ -1375,7 +1375,8 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
       ckRefresh();drawAcct(user);
     }catch(e){
       ckMode="local";ckUid=null;CK=ckLocalLoad();ckRefresh();
-      drawAcct(null,"連不上雲端，先存在這台裝置。");
+      console.error("cloud load failed",e);
+      drawAcct(user,"已登入，但雲端資料讀取失敗（"+((e&&(e.message||e.code))||"網路")+"），打卡先存在這台裝置。重新整理再試一次。");
     }finally{busy=false}
   }
 
