@@ -49,3 +49,7 @@ create policy "photos own insert" on storage.objects for insert to authenticated
   with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "photos own delete" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 4. 讓登入的使用者可以存取資料表（新專案預設沒有開）
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.checkins, public.prefs to authenticated;
