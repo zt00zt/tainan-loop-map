@@ -2,5 +2,5 @@
 // 留空的話，網站一樣能用，只是打卡只存在各自的瀏覽器。
 window.SITE_CONFIG = {
   supabaseUrl: "https://cipchlzkdqvqgoebmevr.supabase.co",
-  supabaseAnonKey: ""
+  supabaseAnonKey: "sb_publishable_SmbLNI2BrR2KUBysz_5IEw_FS1ziFo0"
 };
