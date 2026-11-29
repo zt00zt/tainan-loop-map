@@ -53,3 +53,12 @@ create policy "photos own delete" on storage.objects for delete to authenticated
 -- 4. 讓登入的使用者可以存取資料表（新專案預設沒有開）
 grant usage on schema public to authenticated;
 grant select, insert, update, delete on public.checkins, public.prefs to authenticated;
+
+-- 5. 瀏覽次數
+create table if not exists public.site_stats (id text primary key, views bigint not null default 0);
+alter table public.site_stats enable row level security;
+insert into public.site_stats (id, views) values ('home', 0) on conflict (id) do nothing;
+create or replace function public.hit_view() returns bigint language sql security definer set search_path = public as $$ update public.site_stats set views = views + 1 where id = 'home' returning views; $$;
+create or replace function public.get_views() returns bigint language sql security definer stable set search_path = public as $$ select views from public.site_stats where id = 'home'; $$;
+revoke all on function public.hit_view() from public; revoke all on function public.get_views() from public;
+grant execute on function public.hit_view() to anon, authenticated; grant execute on function public.get_views() to anon, authenticated;

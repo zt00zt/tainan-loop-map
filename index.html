@@ -307,6 +307,8 @@ dialog.ck textarea{min-height:110px;resize:vertical}
 .ckmsg{font-size:12.5px;color:var(--mute);margin:0}
 .shareprev img{width:100%;border:2px solid var(--ink)}
 .pinStamp{pointer-events:none}
+.views{display:inline-block;margin:8px 0 0 8px;font-size:13px;background:var(--lime);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:2px 10px;transform:rotate(-2deg)}
+.views b{font-family:var(--digit);font-size:16px}
 .mini .row.hl{background:var(--yellow);outline:2px solid var(--ink)}
 .acct{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:2px solid var(--ink);box-shadow:var(--hard);padding:8px 12px;font-size:13.5px}
 .acct .atxt{flex:1;min-width:160px}
@@ -324,6 +326,7 @@ dialog.ck input[type=email],dialog.ck input[type=password]{font:inherit;font-siz
       <h1 class="big">府城<span class="gr">迴圈</span><br>小地圖</h1>
       <span class="poj">Ū-êng lâi chē! Tâi-lâm</span>
       <span class="sub">臺南藝術雙年展 2026.10.31 → 2027.03.01</span>
+      <span class="views" id="viewCount" hidden>👀 已有 <b>0</b> 次瀏覽</span>
     </div>
     <svg class="stool" viewBox="0 0 200 220" role="img" aria-label="紅色塑膠椅">
       <path d="M28 40 L172 40 L184 64 L16 64 Z" fill="#E8231F" stroke="#111" stroke-width="3"/>
@@ -1488,6 +1491,16 @@ renderToday();renderMapBase();buildVenueSelect();renderAll();renderRadar();rende
     $("lgMsg").textContent="密碼設好了！之後在任何手機、電腦都能用 email ＋ 密碼登入。";
     setTimeout(()=>$("lgDlg").close(),2000)});
 
+
+  // ---- 瀏覽次數：每個瀏覽器分頁工作階段只算一次 ----
+  (async()=>{try{
+    const el=document.getElementById("viewCount");if(!el)return;
+    let seen=false;try{seen=sessionStorage.getItem("tb_seen")==="1"}catch(e){}
+    const {data,error}=seen?await sb.rpc("get_views"):await sb.rpc("hit_view");
+    if(error||data==null)return;
+    try{sessionStorage.setItem("tb_seen","1")}catch(e){}
+    el.querySelector("b").textContent=Number(data).toLocaleString("zh-TW");el.hidden=false;
+  }catch(e){}})();
   sb.auth.onAuthStateChange((ev,session)=>{
     const u=session&&session.user||null;
     setTimeout(()=>onUser(u),0);
